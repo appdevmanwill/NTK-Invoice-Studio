@@ -1,0 +1,86 @@
+{
+  "generatedAt": "2026-10-04T14:10:24.963Z",
+  "source": "exact package-lock.json and dependency-audit-final.json",
+  "metadata": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 3,
+    "critical": 0,
+    "total": 5
+  },
+  "findings": [
+    {
+      "name": "@google-cloud/pubsub",
+      "severity": "moderate",
+      "nodes": [
+        {
+          "path": "node_modules/@google-cloud/pubsub",
+          "version": "5.3.1",
+          "developmentOnly": true
+        }
+      ],
+      "advisories": []
+    },
+    {
+      "name": "@opentelemetry/core",
+      "severity": "moderate",
+      "nodes": [
+        {
+          "path": "node_modules/@opentelemetry/core",
+          "version": "1.30.1",
+          "developmentOnly": true
+        }
+      ],
+      "advisories": [
+        {
+          "title": "OpenTelemetry Core: Unbounded memory allocation in W3C Baggage propagation",
+          "url": "https://github.com/advisories/GHSA-8988-4f7v-96qf",
+          "range": "<2.8.0"
+        }
+      ]
+    },
+    {
+      "name": "braces",
+      "severity": "high",
+      "nodes": [
+        {
+          "path": "node_modules/braces",
+          "version": "3.0.3",
+          "developmentOnly": true
+        }
+      ],
+      "advisories": [
+        {
+          "title": "braces vulnerable to stack-exhaustion denial of service through deeply nested patterns",
+          "url": "https://github.com/advisories/GHSA-vfj7-8cjw-p6xm",
+          "range": "<=3.0.3"
+        }
+      ]
+    },
+    {
+      "name": "chokidar",
+      "severity": "high",
+      "nodes": [
+        {
+          "path": "node_modules/chokidar",
+          "version": "3.6.0",
+          "developmentOnly": true
+        }
+      ],
+      "advisories": []
+    },
+    {
+      "name": "firebase-tools",
+      "severity": "high",
+      "nodes": [
+        {
+          "path": "node_modules/firebase-tools",
+          "version": "15.32.1",
+          "developmentOnly": true
+        }
+      ],
+      "advisories": []
+    }
+  ]
+}

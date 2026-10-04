@@ -1,0 +1,25 @@
+> HISTORICAL PROTOCOL FOUNDATION — retained for synchronization provenance. Current source and `SYNC_METADATA_CONTRACT.md` govern the maintained protocol; `DEPLOYMENT.md` governs any future authorized release. Older version, bootstrap or deployment statements below are historical.
+
+# Sync protocol and compatibility — 002E
+
+One readwrite IndexedDB transaction re-reads the current record, intent and conflict and computes remote application. Cloud fetch awaits occur before this lock. Transaction settlement precedes result/cursor publication. Keep Cloud/Local first fetches server state, then compares the observed conflict and local record under the same lock; a changed version refuses the stale decision. Push acknowledgement locks all three stores, compares exact business plus deletion state and only settles its captured intent generation. Ordinary local edits preserve the currently acknowledged base, and update an unresolved conflict without converting its intent to pending.
+
+repositories.js META_KEYS is the authoritative metadata contract used by data-service and merge policy. syncedAt/serverUpdatedAt/device/version/base fields never count as business changes. lastSyncedSnapshot plus lastSyncedDeletedAt and lastSyncedRevision represent the acknowledged base. Unknown deletion lineage never proves deliberate resurrection. All financial collections conservatively conflict when both local and remote change, including payments/expenses/product prices/tax/recurring/bank/document data; no generic disjoint monetary merge is allowed.
+
+## Pull ordering and legacy data
+
+Every new/updated operational record writes serverUpdatedAt: serverTimestamp(). Rules require equality to request.time, identity/workspace consistency and monotonic safe integer revision. Incremental cursors contain timestamp seconds/nanoseconds and document ID, ordered by both. Equal timestamps use the ID secondary bound rather than a timestamp-only cutoff. Client updatedAt is descriptive; a device clock in 2099 cannot move the cloud cursor. Deleted records use the same ordering and remain tombstones.
+
+Schema-1, absent or legacy-incomplete cursors use pages of 500 ordered by document ID across the whole collection, including rows missing serverUpdatedAt. The cursor switches to incremental mode only after a complete sweep finds no missing stamps. Until ordinary edits have stamped every legacy row, each manual sync repeats the read-only sweep. No cloud writes, deletes, infrastructure, or scheduled service are used for migration. There is no automatic one-time paid migration. Operators adding unstamped legacy data outside client rules must reset local pullCursors so the import receives a full sweep. No such production import or cursor reset occurred here.
+
+A collection cursor advances after all merge transactions complete. If its pull fails, its previous cursor is retained; earlier completed collections may advance. A retry safely replays unchanged documents, preserves dirty intents and refreshes conflicts. The interruption test exercises a failed real server download plus replay; force-killing Chromium mid-transaction and genuine quota exhaustion are not verified.
+
+## Rules envelope and identities
+
+Nine operational collections require canonical workspace/id, revision integer within 1..9007199254740991, string creation identity/time, ISO-shaped update/deletion strings or null deletion, updatedBy authenticated UID and request-time server stamp. Updates preserve existing creation/id/workspace identity and advance revision; old envelopes can be upgraded without rewriting business schemas. Calendar/business validation remains client owned. Membership/bootstrap uses verified Google token claims. Governance audits are fresh immutable documents with actor/target/exact transition action and request-time creation; registry pointers advance to the fresh nonce, and removal requires actual before/after membership disappearance with a surviving active Super Admin.
+
+## Money policy
+
+money.js parses bounded decimal strings into BigInt rational values. Currency exponent policy explicitly supports 0, 2 and 3 decimals; unsupported 4-decimal/sentinel codes are refused. Round each line gross, discount and tax half away from zero to integer minor units, then sum integers within safe range. Preserve decimal input strings; display exponent digits. Export foundation includes integer totals and exact decimal strings. Numeric totals remain compatibility views, not the authoritative calculation. Currency/payment allocation, financial certification and cross-currency settlement remain outside this correction.
+
+Policy references: [request.time](https://firebase.google.com/docs/reference/rules/rules.firestore.Request), [Firebase Auth rule claims](https://firebase.google.com/docs/rules/rules-and-auth), [CLDR currency exponents](https://unicode.org/cldr/charts/49/supplemental/detailed_territory_currency_information.html). These references explain the chosen protocol; they are not live project verification.

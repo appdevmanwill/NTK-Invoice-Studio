@@ -1,0 +1,39 @@
+{
+  "rewritten": [
+    "docs/DEPLOYMENT.md",
+    "docs/FIREBASE_SDK_MAINTENANCE.md",
+    "docs/FIREBASE_SPARK_GUARDRAILS.md",
+    "docs/PERSONAL_EDITION_ARCHITECTURE.md",
+    "docs/THIRD_PARTY_NOTICES.md",
+    "README.md",
+    "FEATURES.md"
+  ],
+  "historicalLabels": [
+    "docs\\002D_BUILD_HANDOFF_HISTORICAL.md",
+    "docs\\002E_CORRECTION_PLAN.md",
+    "docs\\002E_PROGRESS.md",
+    "docs\\AGENT_REVIEW_AND_COMPLETION_PROMPT.md",
+    "docs\\AUTH_AND_GOVERNANCE_CANON.md",
+    "docs\\CODEX_INDEPENDENT_SECURITY_DATA_INTEGRITY_AUDIT.md",
+    "docs\\DESIGN_IMPLEMENTATION_STATUS.md",
+    "docs\\FINAL_DESIGN_HANDOFF.md",
+    "docs\\FIREBASE_SPARK_SETUP.md",
+    "docs\\NTK_INVOICE_STUDIO_MASTER_CANON_v2.md",
+    "docs\\PRE_ZCODE_VALIDATION_STATUS.md",
+    "docs\\TKT-STUDIO-001_ACCEPTANCE.md",
+    "docs\\TKT-STUDIO-004-EXPORTS.md",
+    "docs\\TKT-STUDIO-004-MIGRATION.md",
+    "docs\\TKT-STUDIO-004-SECURITY-PERFORMANCE.md",
+    "docs\\ZCODE_START_HERE_TKT-STUDIO-001.md",
+    "docs/SYNC_PROTOCOL_002E.md",
+    "START_HERE_ZCODE.md",
+    "REVIEW_HANDOFF.md",
+    "FINAL_SPARK_PERSONAL_HANDOFF.md"
+  ],
+  "added": [
+    "docs/TKT-STUDIO-004A-CORRECTIONS.md",
+    "docs/TKT-STUDIO-004A-SECURITY-DEPENDENCIES.md",
+    "HANDOFFS/TKT-STUDIO-004A-FINAL-CORRECTIVE-HANDOFF.md"
+  ],
+  "authority": "docs/DEPLOYMENT.md and the 004A handoff; historical instructions are not release authority"
+}

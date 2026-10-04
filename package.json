@@ -1,0 +1,49 @@
+{
+  "name": "ntk-invoice-studio",
+  "version": "2.2.1",
+  "private": true,
+  "type": "module",
+  "description": "NTK Invoice Studio by NTK Hub — Your Personal Premium Edition. Firebase Spark-compatible static PWA.",
+  "scripts": {
+    "check": "node tools/checks.mjs",
+    "lint": "eslint .",
+    "test:local": "node --test \"tests/local/*.test.mjs\"",
+    "test:rules": "node tools/run-rules-tests.mjs",
+    "test:e2e": "node tools/run-e2e-tests.mjs",
+    "test:all": "node tools/run-all-tests.mjs",
+    "qa:evidence": "node tools/capture-evidence.mjs",
+    "emulators": "firebase emulators:start --project demo-ntk-studio --only auth,firestore,hosting",
+    "report:totals": "node tools/report-totals.mjs",
+    "stage:hosting": "node tools/stage-hosting.mjs",
+    "setup:test": "node tools/setup-test.mjs",
+    "build:exports": "node tools/build-export-runtime.mjs",
+    "package:review": "node tools/make-review-zip.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.36.0",
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "adm-zip": "^0.6.1",
+    "docx": "9.5.1",
+    "esbuild": "0.25.10",
+    "eslint": "^9.36.0",
+    "exceljs": "4.4.0",
+    "fake-indexeddb": "^6.2.2",
+    "firebase": "12.19.0",
+    "firebase-tools": "15.32.1",
+    "globals": "^17.13.0",
+    "html-to-image": "1.11.13",
+    "jszip": "3.10.1",
+    "pdf-lib": "1.17.1",
+    "playwright": "^1.55.0",
+    "qrcode": "1.5.4"
+  },
+  "overrides": {
+    "tar": "7.5.21",
+    "uuid": "11.1.1",
+    "@grpc/grpc-js": "1.13.6",
+    "basic-ftp": "6.2.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

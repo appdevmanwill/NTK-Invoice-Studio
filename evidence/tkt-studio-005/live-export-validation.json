@@ -1,0 +1,29 @@
+{
+  "pdfPages": 1,
+  "docxValid": true,
+  "liveUblSchemaPassed": true,
+  "downloadAllEntries": 15,
+  "manifestHashesPassed": true,
+  "files": [
+    {
+      "name": "INV-QT-RELEASE005-20261004.docx",
+      "bytes": 8294,
+      "sha256": "f88f4d475b96938549b15d2f827c2b8c261254a9a9fc9e2f21cae2a5b54e4a80"
+    },
+    {
+      "name": "INV-QT-RELEASE005-20261004.pdf",
+      "bytes": 92163,
+      "sha256": "226bf95a8776248a0361452708ef54d5bddebe1a19998c05ec0b00cef59af941"
+    },
+    {
+      "name": "INV-QT-RELEASE005-20261004.ubl.xml",
+      "bytes": 1583,
+      "sha256": "bca0f8410b9cb69b3e4d34a414e3f5d790edd7e829e49bff553e6736696ef3ca"
+    },
+    {
+      "name": "INV-QT-RELEASE005-20261004.zip",
+      "bytes": 399790,
+      "sha256": "77df9d710cb126a40b89e3ab9f8cfed20af16361922167345fb9aae6b9de1841"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "NTK Invoice Studio",
+  "short_name": "NTK Studio",
+  "description": "NTK Invoice Studio by NTK Hub — Your Personal Premium Edition.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071a33",
+  "theme_color": "#071a33",
+  "icons": [
+    {"src":"/icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

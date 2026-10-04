@@ -1,0 +1,648 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ────────────────────────────────────────────────────────────────────────
+    // NTK Invoice Studio — Firestore Security Rules (TKT-STUDIO-001A)
+    //
+    // Corrections applied on top of the TKT-STUDIO-001 rules:
+    //   §2  Operational collections are an explicit ALLOWLIST — future
+    //       sensitive collections (fiscalPeriods, securitySettings, …) are
+    //       denied until rules for them are deliberately added.
+    //   §3  Only the canonical single workspace id is operational; arbitrary
+    //       workspace ids cannot be bootstrapped to burn Spark quota.
+    //   §4  The workspace root is a minimal bootstrap marker (initialized,
+    //       createdAt, createdBy — get only, list denied). The governance
+    //       registry moved to workspaces/{wid}/governance/registry, readable
+    //       only by active members, so pending/unapproved users never see
+    //       Super Admin identities.
+    //   §5  Governance audit events are enforced ATOMICALLY with their
+    //       transition: every governance membership write carries a nonce
+    //       (auditEventId) and the audit document must exist in the same
+    //       batch carrying the matching nonce, actor, target and action —
+    //       in both directions. Fabricated standalone governance events fail.
+    //   Personal Edition: first verified Google user claims the canonical
+    //   workspace atomically; subsequent users require audited approval.
+    //
+    // Governance model (docs/AUTH_AND_GOVERNANCE_CANON.md) unchanged:
+    //   first Google bootstrap = Super Admin; later accounts = Pending;
+    //   approval always creates an Admin; multiple Super Admins supported;
+    //   the final active Super Admin can never be demoted or suspended;
+    //   every governance action is audited immutably.
+    // ────────────────────────────────────────────────────────────────────────
+
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    // §3 — single private workspace for the Spark Studio edition.
+    function isCanonicalWorkspace(workspaceId) {
+      return workspaceId == 'ntk-invoice-studio';
+    }
+
+    function markerPath(workspaceId) {
+      return /databases/$(database)/documents/workspaces/$(workspaceId);
+    }
+
+    function registryPath(workspaceId) {
+      return /databases/$(database)/documents/workspaces/$(workspaceId)/governance/registry;
+    }
+
+    function memberPath(workspaceId, uid) {
+      return /databases/$(database)/documents/workspaces/$(workspaceId)/members/$(uid);
+    }
+
+    function accessRequestPath(workspaceId, uid) {
+      return /databases/$(database)/documents/workspaces/$(workspaceId)/accessRequests/$(uid);
+    }
+
+    function auditPath(workspaceId, eventId) {
+      return /databases/$(database)/documents/workspaces/$(workspaceId)/auditEvents/$(eventId);
+    }
+
+    function currentMember(workspaceId) {
+      return get(memberPath(workspaceId, request.auth.uid));
+    }
+
+    function isActiveMember(workspaceId) {
+      return signedIn()
+        && isCanonicalWorkspace(workspaceId)
+        && exists(memberPath(workspaceId, request.auth.uid))
+        && currentMember(workspaceId).data.status == 'active';
+    }
+
+    function currentRole(workspaceId) {
+      return currentMember(workspaceId).data.role;
+    }
+
+    function isSuperAdmin(workspaceId) {
+      return isActiveMember(workspaceId)
+        && currentRole(workspaceId) == 'super_admin';
+    }
+
+    function isAdminOrSuperAdmin(workspaceId) {
+      return isActiveMember(workspaceId)
+        && currentRole(workspaceId) in ['admin', 'super_admin'];
+    }
+
+    function isActiveSuper(data) {
+      return data.role == 'super_admin' && data.status == 'active';
+    }
+
+    function activeSuperIn(workspaceId, uid) {
+      return isActiveSuper(getAfter(memberPath(workspaceId, uid)).data);
+    }
+
+    // Registry invariants on every governance-root write: superAdminUids is
+    // the verifiable list of ACTIVE super admins; superAdminCount must equal
+    // its size; transitions move exactly the governed uid.
+    function registryInvariants(workspaceId) {
+      let before = resource.data.superAdminUids;
+      let after = request.resource.data.superAdminUids;
+      let governed = request.resource.data.lastGovernedUid;
+      return request.resource.data.initialSuperAdminUid == resource.data.initialSuperAdminUid
+        && request.resource.data.superAdminCount == after.size()
+        && after.size() >= 1
+        && governed is string
+        && (
+          (after.hasOnly(before) && before.hasOnly(after) && after.size() == before.size())
+          || (before.hasOnly(after) && after.size() == before.size() + 1
+            && governed in after
+            && activeSuperIn(workspaceId, governed))
+          || (after.hasOnly(before) && after.size() == before.size() - 1
+            && governed in before
+            && !(governed in after)
+            && !activeSuperIn(workspaceId, governed))
+        );
+    }
+
+    // §5 — the governance audit document for a transition must already be
+    // part of the SAME batch, carrying the matching nonce, actor, target and
+    // action. The nonce itself is carried on the membership write.
+    // NOTE: for member UPDATES the caller must ALSO move the registry pointer
+    // (lastGovernedAuditId) to this nonce in the same batch — see
+    // governancePointerMatches — otherwise a transition could ride on a
+    // pre-existing audit document (nonce reuse). Member CREATION (approval)
+    // is protected by audit immutability: reusing an old nonce would write an
+    // existing document, which the audit rules never allow.
+    function validGovernanceAudit(workspaceId, uid, action) {
+      let nonce = request.resource.data.auditEventId;
+      return nonce is string
+        && nonce.size() >= 8
+        && !exists(auditPath(workspaceId, nonce))
+        && existsAfter(auditPath(workspaceId, nonce))
+        && getAfter(auditPath(workspaceId, nonce)).data.kind == 'governance'
+        && getAfter(auditPath(workspaceId, nonce)).data.action == action
+        && getAfter(auditPath(workspaceId, nonce)).data.targetUid == uid
+        && getAfter(auditPath(workspaceId, nonce)).data.actorUid == request.auth.uid
+        && getAfter(auditPath(workspaceId, nonce)).data.createdAt == request.time;
+    }
+
+    // The registry pointer must move to THIS transition's nonce atomically.
+    function governancePointerMatches(workspaceId) {
+      return getAfter(registryPath(workspaceId)).data.lastGovernedAuditId
+        == request.resource.data.auditEventId
+        && getAfter(registryPath(workspaceId)).data.lastGovernedUid == request.resource.data.uid
+        && get(registryPath(workspaceId)).data.get('lastGovernedAuditId', '') != request.resource.data.auditEventId;
+    }
+
+    function freshRegistryAudit(workspaceId) {
+      let nonce = request.resource.data.lastGovernedAuditId;
+      let event = getAfter(auditPath(workspaceId, nonce)).data;
+      return nonce is string && nonce.size() >= 8
+        && nonce != resource.data.get('lastGovernedAuditId', '')
+        && !exists(auditPath(workspaceId, nonce)) && existsAfter(auditPath(workspaceId, nonce))
+        && event.kind == 'governance' && event.actorUid == request.auth.uid
+        && event.targetUid == request.resource.data.lastGovernedUid
+        && event.createdAt == request.time;
+    }
+
+    function validRemoval(workspaceId, uid) {
+      let reg = getAfter(registryPath(workspaceId)).data;
+      let nonce = reg.lastGovernedAuditId;
+      let event = getAfter(auditPath(workspaceId, nonce)).data;
+      return exists(memberPath(workspaceId, uid)) && !existsAfter(memberPath(workspaceId, uid))
+        && !isActiveSuper(get(memberPath(workspaceId, uid)).data)
+        && reg.superAdminUids.size() >= 1 && reg.lastGovernedUid == uid
+        && nonce != get(registryPath(workspaceId)).data.get('lastGovernedAuditId', '')
+        && !exists(auditPath(workspaceId, nonce)) && existsAfter(auditPath(workspaceId, nonce))
+        && event.kind == 'governance' && event.action == 'member_removed'
+        && event.targetUid == uid && event.actorUid == request.auth.uid && event.createdAt == request.time;
+    }
+
+    // Integrity envelope only; business schemas remain owned by the client.
+    function validBusinessEnvelope(workspaceId, docId) {
+      let d = request.resource.data;
+      return isCanonicalWorkspace(workspaceId) && d.id == docId && d.workspaceId == workspaceId
+        && d.revision is int && d.revision >= 1 && d.revision <= 9007199254740991
+        && d.createdAt is string && d.createdBy is string
+        && d.updatedAt is string && d.updatedAt.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T.*Z$')
+        && d.updatedBy == request.auth.uid
+        && (d.deletedAt == null || (d.deletedAt is string && d.deletedAt.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T.*Z$')))
+        && d.serverUpdatedAt == request.time;
+    }
+
+    function fiscalOpen(workspaceId, date) {
+      let month = date.split('-')[0] + '-' + date.split('-')[1];
+      let path = /databases/$(database)/documents/workspaces/$(workspaceId)/fiscalPeriods/$('period-' + month);
+      return date is string && date.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')
+        && (!exists(path) || get(path).data.status == 'open');
+    }
+    function isIssuedDocument(d) {
+      return 'issuedSnapshot' in d || ('status' in d && !(d.status in ['draft', 'pending_review', 'approved']))
+        || ('docType' in d && d.docType == 'receipt' && 'paymentId' in d);
+    }
+    function documentPostingDate(d) {
+      return 'issuedSnapshot' in d ? d.issuedSnapshot.document.issueDate : ('issueDate' in d ? d.issueDate : d.date);
+    }
+    function newDocumentPostingOpen(workspaceId) {
+      return !isIssuedDocument(request.resource.data) || fiscalOpen(workspaceId, documentPostingDate(request.resource.data));
+    }
+    function documentUpdatePeriodAllowed(workspaceId) {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      // Permitted dispatch/archive/tag/history metadata does not repost history.
+      // Voiding or reissue lineage changes do: require the original month open.
+      return !isIssuedDocument(resource.data) ? newDocumentPostingOpen(workspaceId)
+        : ((!changed.hasAny(['reissuedAs'])
+            && (!changed.hasAny(['status']) || request.resource.data.status != 'voided'
+              || ('status' in resource.data && resource.data.status == 'voided')))
+          || fiscalOpen(workspaceId, documentPostingDate(resource.data)));
+    }
+    function issuedDocumentUnchanged() {
+      return !isIssuedDocument(resource.data)
+        || ((!('status' in request.resource.data) && !('status' in resource.data)
+            || request.resource.data.status in ['issued', 'sent', 'partially_paid', 'paid', 'overdue', 'credited', 'voided', 'written_off', 'archived'])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'history', 'tags', 'reissuedAs', 'revision', 'updatedAt', 'updatedBy', 'serverUpdatedAt',
+          'syncVersion', 'lastSyncedAt', 'lastSyncedRevision', 'lastSyncedSnapshot', 'lastSyncedDeletedAt', 'deviceId'
+        ]));
+    }
+
+    // Full audited-transition check for member UPDATES.
+    function validGovernedTransition(workspaceId, uid, action) {
+      return validGovernanceAudit(workspaceId, uid, action)
+        && governancePointerMatches(workspaceId);
+    }
+
+    // Derive the governance action from the membership transition itself.
+    function expectedGovernanceAction(before, after) {
+      return (before.role != after.role)
+        ? (after.role == 'super_admin' ? 'member_promoted' : 'member_demoted')
+        : ((before.status != after.status)
+          ? (after.status == 'active' ? 'member_reactivated' : 'member_suspended')
+          : null);
+    }
+
+    // Valid only inside the atomic first-user bootstrap batch/transaction.
+    function isBootstrapMemberCreate(workspaceId, uid) {
+      return signedIn()
+        && isCanonicalWorkspace(workspaceId)
+        && uid == request.auth.uid
+        && !exists(registryPath(workspaceId))
+        && !exists(markerPath(workspaceId))
+        && getAfter(registryPath(workspaceId)).data.initialSuperAdminUid == request.auth.uid
+        && getAfter(registryPath(workspaceId)).data.superAdminCount == 1
+        && getAfter(registryPath(workspaceId)).data.superAdminUids.hasOnly([request.auth.uid])
+        && getAfter(registryPath(workspaceId)).data.superAdminUids.size() == 1
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.role == 'super_admin'
+        && request.resource.data.status == 'active';
+    }
+
+    // ── Workspace bootstrap marker (§4: minimal, non-sensitive) ────────────
+    match /workspaces/{workspaceId} {
+      allow get: if signedIn() && isCanonicalWorkspace(workspaceId);
+      allow list: if false;
+
+      allow create: if signedIn()
+        && isCanonicalWorkspace(workspaceId)
+        && !exists(registryPath(workspaceId))
+        && !exists(memberPath(workspaceId, request.auth.uid))
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.initialized == true
+        && request.resource.data.keys().hasOnly(['initialized', 'createdAt', 'createdBy'])
+        && request.resource.data.createdBy == request.auth.uid
+        && getAfter(registryPath(workspaceId)).data.initialSuperAdminUid == request.auth.uid
+        && getAfter(registryPath(workspaceId)).data.superAdminUids.size() == 1
+        && getAfter(memberPath(workspaceId, request.auth.uid)).data.role == 'super_admin'
+        && getAfter(memberPath(workspaceId, request.auth.uid)).data.status == 'active';
+
+      allow update, delete: if false;
+
+      // ── Governance registry (§4: active members only) ────────────────────
+      match /governance/registry {
+        allow get, list: if isActiveMember(workspaceId);
+
+        allow create: if signedIn()
+          && isCanonicalWorkspace(workspaceId)
+            && !exists(markerPath(workspaceId))
+          && !exists(memberPath(workspaceId, request.auth.uid))
+          && request.resource.data.initialSuperAdminUid == request.auth.uid
+          && request.resource.data.superAdminCount == 1
+          && request.resource.data.superAdminUids.hasOnly([request.auth.uid])
+          && request.resource.data.superAdminUids.size() == 1
+          && request.resource.data.lastGovernedUid == request.auth.uid
+          && getAfter(markerPath(workspaceId)).data.initialized == true
+          && getAfter(memberPath(workspaceId, request.auth.uid)).data.role == 'super_admin'
+          && getAfter(memberPath(workspaceId, request.auth.uid)).data.status == 'active';
+
+        // Only Super Admins change the registry, and every change must keep
+        // it verifiably consistent (same invariants as TKT-STUDIO-001).
+        allow update: if isSuperAdmin(workspaceId)
+          && registryInvariants(workspaceId) && freshRegistryAudit(workspaceId);
+
+        allow delete: if false;
+      }
+
+      match /members/{uid} {
+        allow read: if signedIn()
+          && isCanonicalWorkspace(workspaceId)
+          && (uid == request.auth.uid || isActiveMember(workspaceId));
+
+        allow create: if isBootstrapMemberCreate(workspaceId, uid)
+          || (isSuperAdmin(workspaceId)
+            && request.resource.data.uid == uid
+            && request.resource.data.role == 'admin'
+            && request.resource.data.status == 'active'
+            && validGovernedTransition(workspaceId, uid, 'access_approved'));
+
+        // Governance transitions must keep the registry atomically consistent
+        // AND carry their immutable audit event in the same batch (§5).
+        // Profile-only edits (no role/status change) need no audit.
+        allow update: if isSuperAdmin(workspaceId)
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.role in ['admin', 'super_admin']
+          && request.resource.data.status in ['active', 'suspended']
+          && (!('lastGovernedUid' in request.resource.data)
+            || request.resource.data.lastGovernedUid is string)
+          && getAfter(registryPath(workspaceId)).data.superAdminCount
+            == getAfter(registryPath(workspaceId)).data.superAdminUids.size()
+          && getAfter(registryPath(workspaceId)).data.superAdminUids.size() >= 1
+          && (
+            // No active-super change (admin suspend/reactivate/profile edit):
+            // registry membership must reflect the resulting state.
+            (!isActiveSuper(resource.data) && !isActiveSuper(request.resource.data)
+              && (isActiveSuper(request.resource.data)
+                == (uid in getAfter(registryPath(workspaceId)).data.superAdminUids))
+              && (expectedGovernanceAction(resource.data, request.resource.data) == null
+                || validGovernedTransition(workspaceId, uid,
+                expectedGovernanceAction(resource.data, request.resource.data))))
+            // Active Super Admin profile edit: uid must remain registered.
+            || (isActiveSuper(resource.data) && isActiveSuper(request.resource.data)
+              && uid in getAfter(registryPath(workspaceId)).data.superAdminUids
+              && (expectedGovernanceAction(resource.data, request.resource.data) == null
+                || validGovernedTransition(workspaceId, uid,
+                expectedGovernanceAction(resource.data, request.resource.data))))
+            // Becoming an active Super Admin (promotion/reactivation).
+            || (!isActiveSuper(resource.data) && isActiveSuper(request.resource.data)
+              && request.resource.data.lastGovernedUid == uid
+              && uid in getAfter(registryPath(workspaceId)).data.superAdminUids
+              && getAfter(registryPath(workspaceId)).data.superAdminUids.size()
+                == get(registryPath(workspaceId)).data.superAdminUids.size() + 1
+              && validGovernedTransition(workspaceId, uid,
+                expectedGovernanceAction(resource.data, request.resource.data)))
+            // Ceasing to be an active Super Admin (demotion/suspension): the
+            // actor — a verified active Super Admin — always survives, so the
+            // final active Super Admin is structurally protected.
+            || (isActiveSuper(resource.data) && !isActiveSuper(request.resource.data)
+              && request.auth.uid != uid
+              && request.resource.data.lastGovernedUid == uid
+              && !(uid in getAfter(registryPath(workspaceId)).data.superAdminUids)
+              && getAfter(registryPath(workspaceId)).data.superAdminUids.size()
+                == get(registryPath(workspaceId)).data.superAdminUids.size() - 1
+              && validGovernedTransition(workspaceId, uid,
+                expectedGovernanceAction(resource.data, request.resource.data)))
+          );
+
+        // Removal is destructive governance: not an active Super Admin, and
+        // audited in the same batch (registry.lastGovernedUid marks it).
+        allow delete: if isSuperAdmin(workspaceId) && validRemoval(workspaceId, uid);
+      }
+
+      match /profiles/{uid} {
+        function ownProfile() {
+          return signedIn() && isCanonicalWorkspace(workspaceId) && uid == request.auth.uid;
+        }
+        function validProfile() {
+          let d = request.resource.data;
+          return d.keys().hasOnly(['uid', 'workspaceId', 'displayName', 'phone', 'address',
+            'country', 'preferredCurrency', 'avatarRef', 'theme', 'createdAt', 'updatedAt'])
+            && d.uid == uid && d.workspaceId == workspaceId
+            && d.displayName is string && d.displayName.size() <= 120
+            && d.phone is string && d.phone.size() <= 40
+            && d.address is string && d.address.size() <= 500
+            && d.country is string && d.country.size() <= 100
+            && d.preferredCurrency is string && d.preferredCurrency.matches('^[A-Z]{3}$')
+            && d.avatarRef is string && d.avatarRef.size() <= 2048
+            && d.theme in ['system', 'light', 'dark']
+            && d.createdAt is timestamp && d.updatedAt == request.time;
+        }
+        allow get: if ownProfile();
+        allow list, delete: if false;
+        allow create: if ownProfile() && validProfile() && request.resource.data.createdAt == request.time;
+        allow update: if ownProfile() && validProfile()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'displayName', 'phone', 'address', 'country', 'preferredCurrency', 'avatarRef', 'theme', 'updatedAt']);
+      }
+
+      match /accessRequests/{uid} {
+        allow read: if signedIn()
+          && isCanonicalWorkspace(workspaceId)
+          && (uid == request.auth.uid || isSuperAdmin(workspaceId));
+
+        // Later Google users may request access but cannot choose their role.
+        allow create: if signedIn()
+          && isCanonicalWorkspace(workspaceId)
+          && uid == request.auth.uid
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.email == request.auth.token.email
+          && request.resource.data.status == 'pending'
+          && !('role' in request.resource.data);
+
+        // Super Admin decisions: approval pairs with the audited member
+        // create; rejection carries its own audited nonce round-trip.
+        // A rejected user may request access again (self, pending only).
+        allow update: if (isSuperAdmin(workspaceId)
+            && request.resource.data.status in ['approved', 'rejected']
+            && (request.resource.data.status == 'approved'
+              || (request.resource.data.status == 'rejected'
+                && validGovernedTransition(workspaceId, uid, 'access_rejected'))))
+          || (signedIn()
+            && isCanonicalWorkspace(workspaceId)
+            && uid == request.auth.uid
+            && resource.data.status == 'rejected'
+            && request.resource.data.status == 'pending'
+            && request.resource.data.uid == request.auth.uid
+            && request.resource.data.email == request.auth.token.email
+            && !('role' in request.resource.data));
+
+        allow delete: if isSuperAdmin(workspaceId)
+          && resource.data.status in ['rejected', 'approved']
+          && getAfter(registryPath(workspaceId)).data.lastGovernedUid == uid
+          && getAfter(registryPath(workspaceId)).data.lastGovernedAuditId is string
+          && getAfter(auditPath(workspaceId, getAfter(registryPath(workspaceId)).data.lastGovernedAuditId)).data.kind == 'governance';
+      }
+
+      // ── Audit events (§5: business vs governance, immutable) ─────────────
+      match /auditEvents/{eventId} {
+        allow read: if isActiveMember(workspaceId);
+
+        allow create: if isActiveMember(workspaceId)
+          && request.resource.data.actorUid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && (
+            // Ordinary business activity events (sync deletes/restores, …).
+            (request.resource.data.kind == 'business'
+              && request.resource.data.keys().hasOnly(['kind', 'action', 'targetUid', 'actorUid', 'actorEmail', 'details', 'createdAt'])
+              && (request.resource.data.action != 'fiscal_period_reopened'
+                || (isSuperAdmin(workspaceId)
+                  && request.resource.data.details.periodId is string
+                  && get(/databases/$(database)/documents/workspaces/$(workspaceId)/fiscalPeriods/$(request.resource.data.details.periodId)).data.status in ['closed', 'locked']
+                  && getAfter(/databases/$(database)/documents/workspaces/$(workspaceId)/fiscalPeriods/$(request.resource.data.details.periodId)).data.status == 'open'
+                  && getAfter(/databases/$(database)/documents/workspaces/$(workspaceId)/fiscalPeriods/$(request.resource.data.details.periodId)).data.reopenAuditId == eventId)))
+            // Governance events must round-trip their nonce with the exact
+            // transition in the same batch — standalone fabrication fails.
+            || (request.resource.data.kind == 'governance'
+              && request.resource.data.auditEventId == eventId
+              && request.resource.data.keys().hasOnly(['kind', 'action', 'targetUid', 'actorUid', 'actorEmail', 'details', 'createdAt', 'auditEventId'])
+              && request.resource.data.targetUid is string
+              && (
+                (request.resource.data.action == 'access_approved'
+                  && getAfter(memberPath(workspaceId, request.resource.data.targetUid)).data.auditEventId == eventId
+                  && !exists(memberPath(workspaceId, request.resource.data.targetUid))
+                  && getAfter(memberPath(workspaceId, request.resource.data.targetUid)).data.role == 'admin'
+                  && getAfter(memberPath(workspaceId, request.resource.data.targetUid)).data.status == 'active'
+                  && getAfter(registryPath(workspaceId)).data.lastGovernedAuditId == eventId)
+                || (request.resource.data.action in ['member_promoted', 'member_demoted', 'member_suspended', 'member_reactivated']
+                  && getAfter(memberPath(workspaceId, request.resource.data.targetUid)).data.auditEventId == eventId
+                  && getAfter(registryPath(workspaceId)).data.lastGovernedUid == request.resource.data.targetUid
+                  && getAfter(registryPath(workspaceId)).data.lastGovernedAuditId == eventId
+                  && expectedGovernanceAction(get(memberPath(workspaceId, request.resource.data.targetUid)).data, getAfter(memberPath(workspaceId, request.resource.data.targetUid)).data) == request.resource.data.action)
+                || (request.resource.data.action == 'access_rejected'
+                  && getAfter(accessRequestPath(workspaceId, request.resource.data.targetUid)).data.auditEventId == eventId
+                  && get(accessRequestPath(workspaceId, request.resource.data.targetUid)).data.status == 'pending'
+                  && getAfter(accessRequestPath(workspaceId, request.resource.data.targetUid)).data.status == 'rejected'
+                  && getAfter(registryPath(workspaceId)).data.lastGovernedAuditId == eventId)
+                || (request.resource.data.action == 'member_removed' && validRemoval(workspaceId, request.resource.data.targetUid))
+              ))
+          );
+
+        allow update, delete: if false;
+      }
+
+      match /fiscalPeriods/{periodId} {
+        function validPeriod() {
+          let d = request.resource.data;
+          return validBusinessEnvelope(workspaceId, periodId)
+            && d.name is string && d.name.size() > 0 && d.name.size() <= 200
+            && d.startDate is string && d.startDate.matches('^[0-9]{4}-[0-9]{2}-01$')
+            && d.endDate is string && d.endDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+            && d.endDate.split('-')[0] == d.startDate.split('-')[0]
+            && d.endDate.split('-')[1] == d.startDate.split('-')[1]
+            && periodId == 'period-' + d.startDate.split('-')[0] + '-' + d.startDate.split('-')[1]
+            && d.status in ['open', 'closed', 'locked'] && d.deletedAt == null;
+        }
+        function linkedReopen() {
+          let eventId = request.resource.data.reopenAuditId;
+          let path = auditPath(workspaceId, eventId);
+          let event = getAfter(path).data;
+          return isSuperAdmin(workspaceId) && !exists(path) && existsAfter(path)
+            && event.kind == 'business' && event.action == 'fiscal_period_reopened'
+            && event.actorUid == request.auth.uid && event.createdAt == request.time
+            && event.details.periodId == periodId && event.details.reason is string && event.details.reason.size() > 0;
+        }
+        allow read: if isActiveMember(workspaceId);
+        allow create: if isAdminOrSuperAdmin(workspaceId) && validPeriod() && request.resource.data.status == 'open';
+        allow update: if isAdminOrSuperAdmin(workspaceId) && validPeriod()
+          && request.resource.data.id == resource.data.id
+          && request.resource.data.workspaceId == resource.data.workspaceId
+          && request.resource.data.createdAt == resource.data.createdAt && request.resource.data.createdBy == resource.data.createdBy
+          && request.resource.data.startDate == resource.data.startDate && request.resource.data.endDate == resource.data.endDate
+          && request.resource.data.revision > resource.data.revision
+          && ((resource.data.status == 'open' && request.resource.data.status in ['open', 'closed'])
+            || (resource.data.status == 'closed' && request.resource.data.status == 'locked')
+            || (resource.data.status in ['closed', 'locked'] && request.resource.data.status == 'open' && linkedReopen()));
+        allow delete: if false;
+      }
+
+      // ── §2: explicit operational ALLOWLIST ───────────────────────────────
+      // Both Admin and Super Admin can run the business on exactly these
+      // collections. Any other collection (fiscalPeriods, securitySettings,
+      // backupMetadata, rolePolicies, …) is denied until rules for it are
+      // deliberately added.
+      match /customers/{docId} {
+        allow read: if isActiveMember(workspaceId);
+        // §002A-7: hard delete denied — deletion is tombstone-only
+        // (update setting deletedAt) so history/audit survive.
+        allow create: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId);
+        allow update: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId)
+          && (!('revision' in resource.data) || request.resource.data.revision > resource.data.revision)
+          && (!('id' in resource.data) || request.resource.data.id == resource.data.id)
+          && (!('workspaceId' in resource.data) || request.resource.data.workspaceId == resource.data.workspaceId)
+          && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt)
+          && (!('createdBy' in resource.data) || request.resource.data.createdBy == resource.data.createdBy);
+        allow delete: if false;
+      }
+      match /vendors/{docId} {
+        allow read: if isActiveMember(workspaceId);
+        // §002A-7: hard delete denied — deletion is tombstone-only
+        // (update setting deletedAt) so history/audit survive.
+        allow create: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId);
+        allow update: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId)
+          && (!('revision' in resource.data) || request.resource.data.revision > resource.data.revision)
+          && (!('id' in resource.data) || request.resource.data.id == resource.data.id)
+          && (!('workspaceId' in resource.data) || request.resource.data.workspaceId == resource.data.workspaceId)
+          && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt)
+          && (!('createdBy' in resource.data) || request.resource.data.createdBy == resource.data.createdBy);
+        allow delete: if false;
+      }
+      match /products/{docId} {
+        allow read: if isActiveMember(workspaceId);
+        // §002A-7: hard delete denied — deletion is tombstone-only
+        // (update setting deletedAt) so history/audit survive.
+        allow create: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId);
+        allow update: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId)
+          && (!('revision' in resource.data) || request.resource.data.revision > resource.data.revision)
+          && (!('id' in resource.data) || request.resource.data.id == resource.data.id)
+          && (!('workspaceId' in resource.data) || request.resource.data.workspaceId == resource.data.workspaceId)
+          && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt)
+          && (!('createdBy' in resource.data) || request.resource.data.createdBy == resource.data.createdBy);
+        allow delete: if false;
+      }
+      match /documents/{docId} {
+        allow read: if isActiveMember(workspaceId);
+        // §002A-7: hard delete denied — deletion is tombstone-only
+        // (update setting deletedAt) so history/audit survive.
+        allow create: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId)
+          && newDocumentPostingOpen(workspaceId);
+        allow update: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId)
+          && issuedDocumentUnchanged()
+          && documentUpdatePeriodAllowed(workspaceId)
+          && (!('revision' in resource.data) || request.resource.data.revision > resource.data.revision)
+          && (!('id' in resource.data) || request.resource.data.id == resource.data.id)
+          && (!('workspaceId' in resource.data) || request.resource.data.workspaceId == resource.data.workspaceId)
+          && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt)
+          && (!('createdBy' in resource.data) || request.resource.data.createdBy == resource.data.createdBy);
+        allow delete: if false;
+      }
+      match /payments/{docId} {
+        allow read: if isActiveMember(workspaceId);
+        // §002A-7: hard delete denied — deletion is tombstone-only
+        // (update setting deletedAt) so history/audit survive.
+        allow create: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId)
+          && fiscalOpen(workspaceId, request.resource.data.date);
+        allow update: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId)
+          && (!('postedAt' in resource.data) || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['revision', 'updatedAt', 'updatedBy', 'serverUpdatedAt', 'syncVersion', 'lastSyncedAt', 'lastSyncedRevision', 'lastSyncedSnapshot', 'lastSyncedDeletedAt', 'deviceId']))
+          && (!('revision' in resource.data) || request.resource.data.revision > resource.data.revision)
+          && (!('id' in resource.data) || request.resource.data.id == resource.data.id)
+          && (!('workspaceId' in resource.data) || request.resource.data.workspaceId == resource.data.workspaceId)
+          && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt)
+          && (!('createdBy' in resource.data) || request.resource.data.createdBy == resource.data.createdBy);
+        allow delete: if false;
+      }
+      match /expenses/{docId} {
+        allow read: if isActiveMember(workspaceId);
+        // §002A-7: hard delete denied — deletion is tombstone-only
+        // (update setting deletedAt) so history/audit survive.
+        allow create: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId)
+          && (!('date' in request.resource.data) || fiscalOpen(workspaceId, request.resource.data.date));
+        allow update: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId)
+          && (!('date' in request.resource.data) || fiscalOpen(workspaceId, request.resource.data.date))
+          && (!('date' in resource.data) || fiscalOpen(workspaceId, resource.data.date))
+          && (!('revision' in resource.data) || request.resource.data.revision > resource.data.revision)
+          && (!('id' in resource.data) || request.resource.data.id == resource.data.id)
+          && (!('workspaceId' in resource.data) || request.resource.data.workspaceId == resource.data.workspaceId)
+          && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt)
+          && (!('createdBy' in resource.data) || request.resource.data.createdBy == resource.data.createdBy);
+        allow delete: if false;
+      }
+      match /recurringProfiles/{docId} {
+        allow read: if isActiveMember(workspaceId);
+        // §002A-7: hard delete denied — deletion is tombstone-only
+        // (update setting deletedAt) so history/audit survive.
+        allow create: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId);
+        allow update: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId)
+          && (!('revision' in resource.data) || request.resource.data.revision > resource.data.revision)
+          && (!('id' in resource.data) || request.resource.data.id == resource.data.id)
+          && (!('workspaceId' in resource.data) || request.resource.data.workspaceId == resource.data.workspaceId)
+          && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt)
+          && (!('createdBy' in resource.data) || request.resource.data.createdBy == resource.data.createdBy);
+        allow delete: if false;
+      }
+      match /taxes/{docId} {
+        allow read: if isActiveMember(workspaceId);
+        // §002A-7: hard delete denied — deletion is tombstone-only
+        // (update setting deletedAt) so history/audit survive.
+        allow create: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId);
+        allow update: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId)
+          && (!('revision' in resource.data) || request.resource.data.revision > resource.data.revision)
+          && (!('id' in resource.data) || request.resource.data.id == resource.data.id)
+          && (!('workspaceId' in resource.data) || request.resource.data.workspaceId == resource.data.workspaceId)
+          && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt)
+          && (!('createdBy' in resource.data) || request.resource.data.createdBy == resource.data.createdBy);
+        allow delete: if false;
+      }
+      match /bankAccounts/{docId} {
+        allow read: if isActiveMember(workspaceId);
+        // §002A-7: hard delete denied — deletion is tombstone-only
+        // (update setting deletedAt) so history/audit survive.
+        allow create: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId);
+        allow update: if isAdminOrSuperAdmin(workspaceId) && validBusinessEnvelope(workspaceId, docId)
+          && (!('revision' in resource.data) || request.resource.data.revision > resource.data.revision)
+          && (!('id' in resource.data) || request.resource.data.id == resource.data.id)
+          && (!('workspaceId' in resource.data) || request.resource.data.workspaceId == resource.data.workspaceId)
+          && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt)
+          && (!('createdBy' in resource.data) || request.resource.data.createdBy == resource.data.createdBy);
+        allow delete: if false;
+      }
+    }
+
+    // Deny everything else, including all deeper/nested and root-level paths
+    // and any collection not explicitly allowlisted above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

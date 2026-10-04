@@ -1,0 +1,13 @@
+> HISTORICAL REFERENCE — retained for provenance. Current release authority is docs/DEPLOYMENT.md and the 004A handoff. Do not execute older owner-bootstrap, attestation, billing or deployment commands from this document.
+
+# TKT-STUDIO-002E correction plan
+
+Authority: the frozen 002D review archive and the independent audit. This is a local, source-only corrective candidate. Production, account settings, billing, infrastructure, deployments and releases are outside scope.
+
+1. **Phase 0 preservation and reproduction.** Verify ZIP CRC, paths, manifest coverage and SHA-256; reproduce the synthetic-config 216 baseline; rerun independent local, emulator, deployment and native-browser attacks against unchanged 002D source. Preserve original evidence and record fresh results before editing application source.
+2. **Blockers.** Make IndexedDB writes explicitly abort on synchronous scheduling failures and await transaction settlement. Validate every restore record and envelope before destructive operations. Replace asynchronous merge read/apply gaps with synchronous decisions under one transaction spanning business, queue and conflicts. Store semantic deletion state beside the acknowledged business base, with monotonic revisions and default pull-first delete/restore regressions.
+3. **High risks.** Reject unknown-lineage resurrection; use server commit timestamp and document-ID cursors, with a documented legacy scan; unify metadata; prove fresh governance events and actual removals; conservatively conflict all financial collections; precache the entire static module graph and test offline cold reopen.
+4. **Medium and low findings.** Fresh intent tokens and atomic resolutions; project/config/CEL/rules deployment safeguards; verified Google claims and localhost-only emulator tools; decimal/minor-unit money; keyboard dialogs and form labels; honest outcome UI; wholesale cloud business replacement; version/license/tooling consistency; first-install/update and CSP correction.
+5. **Release artifact verification.** Run static/lint/local/rules/native-browser checks and the safe independent regressions. Inventory explicit Hosting output. Package source, docs and evidence with an exhaustive SHA-256 manifest; reopen and extract the ZIP and rerun validation from the clean extraction using only synthetic local configuration. Report every finding and any live-only or product limitation. Independent re-audit remains required.
+
+Rollback: retain the original 002D ZIP (SHA-256 `77f03b74c8fef223044e1016d48938534da57aad3a959c2c4cee6f384342112e`) and original audit artifacts outside this candidate. Changes are isolated in `correction-002e`; no original application source is overwritten.

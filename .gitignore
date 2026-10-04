@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Local Firebase configuration (public web config, machine-local; the example is committed)
+firebase-config.js
+
+# Emulator data, logs and debug files
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+*.log
+firestore_export/
+auth_export/
+storage_export/
+firebase-emulator-data/
+
+# Test/evidence working artifacts (screenshots worth keeping live under evidence/)
+.playwright/
+test-results/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+
+# 002E generated publish and isolated rule-test artifacts
+hosting-output/
+evidence/gate-test-*/
+evidence/owner-compile-*/
+evidence/personal-compile-*/
+.env
+.env.*
+
+# Release archives and machine-local preservation never belong in Git.
+MASTER_COPIES/
+REVIEW_PACKAGES/
+.verification/
+archive/
+deployment-003/firebase-config.js
+evidence/tkt-studio-005/private-backups/
+evidence/tkt-studio-005/rollback*/
+evidence/tkt-studio-005/github-checkout/
+evidence/tkt-studio-005/clean-master*/
+evidence/tkt-studio-005/npm-cache/

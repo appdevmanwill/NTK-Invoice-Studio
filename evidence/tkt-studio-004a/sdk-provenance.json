@@ -1,0 +1,35 @@
+{
+  "version": "12.19.0",
+  "records": [
+    {
+      "file": "firebase-app.js",
+      "url": "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js",
+      "upstreamSha256": "39a50952b5def557337b2290069c7d7371f3515ad46c44a43b9c520f734d8d14",
+      "vendoredSha256": "6a6a9e389c3b78c3f2a7b1df9e59bbdfd5628ade19e546a8c3b396a5e4126d71",
+      "transformations": [
+        "same-origin firebase-app sibling import",
+        "omit development source-map URL"
+      ]
+    },
+    {
+      "file": "firebase-auth.js",
+      "url": "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js",
+      "upstreamSha256": "59f60ce3adcb4c85a5260e963fd14134eec088de5b18ddfb9e95771c72f65264",
+      "vendoredSha256": "1a66be9607236c56569837be90352d4de83feb3df26dffb81f87525cd36a1277",
+      "transformations": [
+        "same-origin firebase-app sibling import",
+        "omit development source-map URL"
+      ]
+    },
+    {
+      "file": "firebase-firestore.js",
+      "url": "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js",
+      "upstreamSha256": "86cfce95e3b598a2c0188a06b98fa1adc0cdb378bfc0a5ea207dd7627f7e7460",
+      "vendoredSha256": "8b3ef5a735e932690d1b574d25f2ae50af3dc6e9680d9cb6540234f888232b38",
+      "transformations": [
+        "same-origin firebase-app sibling import",
+        "omit development source-map URL"
+      ]
+    }
+  ]
+}

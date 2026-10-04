@@ -1,0 +1,183 @@
+{
+  "generatedAt": "2026-10-04T15:14:26.588Z",
+  "approvedSourceFilesCompared": 118,
+  "rules": {
+    "name": "projects/ntk-invoice-studio/releases/cloud.firestore",
+    "rulesetName": "projects/ntk-invoice-studio/rulesets/1ca0077d-c99f-4417-97ba-53b377221306",
+    "updateTime": "2026-10-04T05:27:02.874404Z",
+    "files": [
+      {
+        "name": "firestore.rules",
+        "sha256": "84610923b5185cfff209a52434a3bb8fbb32c1e768dd460e9ba97d46834d96f1"
+      }
+    ]
+  },
+  "hosting": {
+    "name": "sites/ntk-invoice-studio/releases/1791092985890000",
+    "version": {
+      "name": "sites/ntk-invoice-studio/versions/01a029a4a72601aa"
+    },
+    "type": "DEPLOY",
+    "releaseTime": "2026-10-04T05:49:45.890Z"
+  },
+  "assets": [
+    {
+      "path": "__/firebase/init.js",
+      "bytes": 502,
+      "sha256": "ed7cffd3c28a40f542afe8b16f47251a63944c0d08b20364c36cb0f88e314508",
+      "hostingHash": "549872ac6be016dff656451bd2fb9190abb8da935af368a08923357c6341ecd7"
+    },
+    {
+      "path": "__/firebase/init.json",
+      "bytes": 325,
+      "sha256": "3999b1198bd2f24a3eca089841eba7742d7138102adab32b4c0f6ae32c093a91",
+      "hostingHash": "856c0d5897053cc4c8d9d47f8f30964771c3c6e695058ce14758fa1d3ccc45b9"
+    },
+    {
+      "path": "app.js",
+      "bytes": 94111,
+      "sha256": "195b6d6ded30b7ef03d320e68b97a264cbb5b21470b0fb74dd146b6f2c74a2b4",
+      "hostingHash": "8df7b262eba2738ef213e5d9185424956d509374f873538c7c4350046d311ddc"
+    },
+    {
+      "path": "firebase-config.js",
+      "bytes": 438,
+      "sha256": "4f5f964a82969eac05348866e7d4287b44c67628bdf47895aa1e44520e3fad00",
+      "hostingHash": "8a334c1bb17b803aad0c121c155847e2a0f8b790a4b71d58d27cff8d5b8f5e2b"
+    },
+    {
+      "path": "icons/icon.svg",
+      "bytes": 494,
+      "sha256": "d76073a6f33e929aa2f228f36d907fe5994f542c096c99bbccadcb04dba10593",
+      "hostingHash": "e817432c311256a1686f51b399435a9e04df8eda825f4f4e6379183528103530"
+    },
+    {
+      "path": "index.html",
+      "bytes": 731,
+      "sha256": "a7948bde817b2d64f15cbd541d5ae391d29da1596cd007290da8c67063e75a74",
+      "hostingHash": "a6ededd9e2b35e3652fee68ac4e85395ca3dfedc6f39b768761940ba387555f6"
+    },
+    {
+      "path": "js/backup.js",
+      "bytes": 17561,
+      "sha256": "26bb03580cb1f95cbb5b29a3a4cb32293a32b4524a3de28a3ca07cdfcef0af26",
+      "hostingHash": "f9217bc470861813616e44fc9d03c2edfaf702dc0cd1335514ea55ca4ee87fdc"
+    },
+    {
+      "path": "js/cloud.js",
+      "bytes": 21950,
+      "sha256": "15f61fe7e86daef15298ca06226e4fd9792132ab4b6e204080e52756f86204c2",
+      "hostingHash": "36ebee072729933dadd96e6f6e8bd8782e947460531f023893463f9071411f15"
+    },
+    {
+      "path": "js/data-service.js",
+      "bytes": 15854,
+      "sha256": "146eccfc37e45f348e8fc40eea05c91a8b6a5d411ec23764605b1defbdd413fa",
+      "hostingHash": "4f4cfc2f9b892f321425c1a11175f641374b204ca8668fc03e615be450eb8e0d"
+    },
+    {
+      "path": "js/local-db.js",
+      "bytes": 9905,
+      "sha256": "6962d86346e0285aca2c68c6b90f4470a234f29ea5db61835d8e4750708e7b1c",
+      "hostingHash": "b6117fe7bc1ede8b36601b1630d82bfa0e107e94e478ff4fcd3694b0f0f097cb"
+    },
+    {
+      "path": "js/merge-policy.js",
+      "bytes": 8550,
+      "sha256": "2b5512f43bd00c9c8a1899d9a5f28e1d524aafc9922ef6961d59f26f630889f5",
+      "hostingHash": "f9002cf1f0384e091e9eef2a945172d80195d442eaf89b781c5153e6a3e90aad"
+    },
+    {
+      "path": "js/money.js",
+      "bytes": 3868,
+      "sha256": "8fb170fb7e6e5857cb1948b0b3bf9bb42c234f5a49f3042d3131101bca45e197",
+      "hostingHash": "b91a7f869201de09f12ef05d7984adf3d1c3b1c36f4cfdd65b775ba6ab3d5fe1"
+    },
+    {
+      "path": "js/pull.js",
+      "bytes": 2982,
+      "sha256": "cf69ea5ec985f7bda69523a47a0d5c9a3b9288141bfebf5f16b28ed43d2e962b",
+      "hostingHash": "c825b5c94b59b056054e82e39b271bd5ec2023fb456feaa06f5144ec2456ee94"
+    },
+    {
+      "path": "js/quota.js",
+      "bytes": 1658,
+      "sha256": "dc87a4fd4ae0209c18ea7e2962ad8ff21322141418b17d905a62567b3bd15f11",
+      "hostingHash": "07075cd96645f4be01999aef7491c01d110394b026d9d695599e7c007692b317"
+    },
+    {
+      "path": "js/repositories.js",
+      "bytes": 17224,
+      "sha256": "480c2f26bdae171b6d1511e7229f2d93c690738e514ef31ac2f54e1d86d84017",
+      "hostingHash": "71d5de7c2d81b1bff6ea93897970765abd5195fc7ad2c00f29e5ddd5fe720c77"
+    },
+    {
+      "path": "js/sync-local.js",
+      "bytes": 4131,
+      "sha256": "5d5887402f757981243dbb35e5da420ed901aa0ca19a08444d3202eb5a92dded",
+      "hostingHash": "dea9ef2dc48fe794212125478f8be17bb9f760a0cda8f7e4e9a9cb87d71247f1"
+    },
+    {
+      "path": "js/sync.js",
+      "bytes": 28633,
+      "sha256": "f9ecb804736ba89d77027ffca35cce2146a0ddd356f44b8c04ca3e7d9103ff50",
+      "hostingHash": "63b5e44e5fad21e9a45b31352dbb63966e60262d4a39003025da923041880871"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 384,
+      "sha256": "b87caac1ee3a16bd803a013a953e93048c3cd0247aab5674ca4d9d57d880275e",
+      "hostingHash": "9ae2be7358bedad4637a97f8b0c243d26214f1e765d39e1d833da2a2e5154fbf"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 24348,
+      "sha256": "b98fef2fbdc283e76f802a161cfca675a2c7e70b5d7909d04ec0c1ff55cf58d7",
+      "hostingHash": "e728fbb4fa8becae4ab42229a3bb7464aae24eafdfb5343e249902b9ff9bbd40"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 1529,
+      "sha256": "2f38c78a796df30248dc15a0c6ace1655e37fa4894925fd19b34045b5b505c12",
+      "hostingHash": "089a2bf46387c76c42895130e39a6a8e9671f8106e26198b17a8509727504719"
+    },
+    {
+      "path": "vendor/firebase/12.4.0/firebase-app.js",
+      "bytes": 103065,
+      "sha256": "f1566138227e01ae6d9b58dc6df0c77647af9ac97fce5d5833f3df59db7b7f55",
+      "hostingHash": "5a9c33f1e50d3da399f5cc9db7cb50819e50a73201193a6d2125e1bf380b621c"
+    },
+    {
+      "path": "vendor/firebase/12.4.0/firebase-auth.js",
+      "bytes": 158716,
+      "sha256": "2f183f37e01ddef190ac38944c79c144275721ec3e3d2472b3422150baa1d0fa",
+      "hostingHash": "fa6f9ed1d68bb501051f082391b963652334135abea8488b6a21af0262f10ba5"
+    },
+    {
+      "path": "vendor/firebase/12.4.0/firebase-firestore.js",
+      "bytes": 453574,
+      "sha256": "bf89758cec7b5df574b32913e80d1c28bf768f4365db4c1e4ec3cace75c9c696",
+      "hostingHash": "8325e83b587561b618de1d870edc1243cb9f89126706266608007587f1c0a2fc"
+    },
+    {
+      "path": "vendor/firebase/IDB-LICENSE",
+      "bytes": 776,
+      "sha256": "873a2f333fda393ec3464f4579209b019d98e97c3bf498b10e85f630162fd708",
+      "hostingHash": "1379516a33f2924c48ec42b8d5bd8a06df692081c177c15cb0f9334c0e0c27e6"
+    },
+    {
+      "path": "vendor/firebase/LICENSE",
+      "bytes": 14096,
+      "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687",
+      "hostingHash": "d7ed36fa88a8d6ae67692a81478472367aa230f69dee2ab77a0bd2c58fa7937d"
+    },
+    {
+      "path": "vendor/firebase/NOTICE.txt",
+      "bytes": 903,
+      "sha256": "289c092d4206afb9cf0468404434fe47b05cca921c37c15dca209a2d8a7d3029",
+      "hostingHash": "b421e6d2fef3837164166701a3ee6f1d12f2913fae09996a2a03679fb601d2a0"
+    }
+  ],
+  "publicConfigPreserved": true,
+  "productionMutation": false
+}

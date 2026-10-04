@@ -1,0 +1,157 @@
+{
+  "verifiedAt": "2026-10-04T15:49:48.238Z",
+  "googlePopup": true,
+  "persistence": {
+    "caches": [
+      "ntk-invoice-studio-v2.2.1-personal-r1"
+    ],
+    "email": "trotipac@gmail.com",
+    "emulator": false,
+    "qaGlobalPresent": false,
+    "role": "super_admin",
+    "status": "active"
+  },
+  "navigation": [
+    {
+      "heading": "Dashboard",
+      "route": "dashboard"
+    },
+    {
+      "heading": "Team & Access",
+      "route": "team"
+    },
+    {
+      "heading": "Reports & Analytics",
+      "route": "reports"
+    },
+    {
+      "heading": "Document Vault",
+      "route": "vault"
+    },
+    {
+      "heading": "Document Templates",
+      "route": "templates"
+    },
+    {
+      "heading": "Backup & Sync",
+      "route": "backup"
+    },
+    {
+      "heading": "My Profile",
+      "route": "profile"
+    },
+    {
+      "heading": "Settings",
+      "route": "settings"
+    }
+  ],
+  "profileUnchangedSave": true,
+  "themes": [
+    "light",
+    "dark",
+    "system"
+  ],
+  "commandPalette": true,
+  "searchReleaseRecords": true,
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "more": true,
+    "invoices": true,
+    "noDocumentOverflow": true
+  },
+  "offline": {
+    "localDraftSaved": true,
+    "reconnected": true,
+    "draftSoftDeleted": true
+  },
+  "payment": {
+    "balanceMinor": 60,
+    "invoiceId": "conversion-27d671c4-44fe-41a6-81ce-c83ebc837319-invoice",
+    "issuedSnapshotAccount": "release005-bank-20261004",
+    "issuedSnapshotInstructions": "TEST ONLY — DO NOT PAY",
+    "lockRejected": true,
+    "receiptCreated": true,
+    "status": "partially_paid"
+  },
+  "adjustments": {
+    "balance": {
+      "balanceMinor": 50,
+      "creditsMinor": 10,
+      "debitsMinor": 10,
+      "paidMinor": 50,
+      "status": "partially_paid",
+      "totalMinor": 100,
+      "writeOffMinor": 0
+    },
+    "cloudFinancialWrites": 0,
+    "creditVerified": true,
+    "debitVerified": true,
+    "multiplePayments": true,
+    "refundVerified": true,
+    "report": {
+      "collected": 50,
+      "expenses": 0,
+      "invoiced": 100,
+      "netOperating": 50,
+      "outstanding": 50,
+      "overdue": 0,
+      "tax": 0,
+      "wht": 0
+    }
+  },
+  "approvalRecurring": {
+    "directIssueDenied": true,
+    "generatedDraftsSoftDeleted": true,
+    "recurringGenerated": 1,
+    "recurringPaused": true,
+    "statuses": [
+      "pending_review",
+      "approved",
+      "issued"
+    ]
+  },
+  "exports": [
+    {
+      "downloaded": true,
+      "format": "PDF",
+      "status": "Downloaded INV-QT-RELEASE005-20261004.pdf"
+    },
+    {
+      "downloaded": true,
+      "format": "DOCX",
+      "status": "Downloaded INV-QT-RELEASE005-20261004.docx"
+    },
+    {
+      "downloaded": true,
+      "format": "UBL",
+      "status": "Downloaded INV-QT-RELEASE005-20261004.ubl.xml"
+    },
+    {
+      "downloaded": true,
+      "format": "ZIP",
+      "status": "Downloaded INV-QT-RELEASE005-20261004.zip"
+    }
+  ],
+  "cleanup": {
+    "conflictCount": 0,
+    "failingCount": 0,
+    "financialCloudWrites": 0,
+    "financialTestRecordsRemainLocal": true,
+    "issuedTestDocumentsArchived": 6,
+    "lastSyncOutcome": "partial",
+    "noHistoricalHardDelete": true,
+    "pendingCount": 15
+  },
+  "syncRead": {
+    "approvalMode": "off",
+    "conflictCount": 0,
+    "failed": 0,
+    "pulled": 0,
+    "pushed": 0
+  },
+  "fiscalAcceptance": "Deferred to approved clean Rules/browser tests to avoid permanent historical production fixtures",
+  "secondRealUser": "NOT TESTED; optional and no second account authorized",
+  "oldTabUpgrade": "Retained 2.1.0 tab blocked IndexedDB upgrade; closed old agent tab and reload/persistence passed.",
+  "boundedLiveAcceptance": "PASS; local-first business workflows, real owner profile cloud save and server access/denial; no financial cloud pushes"
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "ntk-commercial-document/1",
+  "appVersion": "2.2.1",
+  "id": "guest",
+  "docType": "invoice",
+  "title": "Invoice",
+  "number": "QUICK-INVOICE",
+  "issueDate": "2026-10-04",
+  "dueDate": "2026-10-04",
+  "status": "draft",
+  "currency": "USD",
+  "sourceId": "",
+  "sourceNumber": "",
+  "customer": {
+    "id": "guest-customer",
+    "name": "Global Tech Solutions",
+    "country": "United States",
+    "email": "client@example.com"
+  },
+  "business": {
+    "name": "NTK Hub",
+    "address": "Lagos, Nigeria",
+    "email": ""
+  },
+  "totals": {
+    "currency": "USD",
+    "exponent": 2,
+    "lines": [
+      {
+        "amountMinor": 7750,
+        "taxMinor": 0,
+        "grossMinor": 7750,
+        "discountMinor": 0,
+        "taxMode": "exclusive"
+      },
+      {
+        "amountMinor": 75000,
+        "taxMinor": 0,
+        "grossMinor": 75000,
+        "discountMinor": 0,
+        "taxMode": "exclusive"
+      }
+    ],
+    "subtotalMinor": 82750,
+    "taxMinor": 0,
+    "withholdingMinor": 0,
+    "totalMinor": 82750,
+    "subtotalDecimal": "827.50",
+    "taxDecimal": "0.00",
+    "totalDecimal": "827.50",
+    "subtotal": 827.5,
+    "tax": 0,
+    "total": 827.5
+  },
+  "lines": [
+    {
+      "description": "Edited guest service",
+      "qty": "1",
+      "unitPriceMinor": 7750,
+      "taxMinor": 0,
+      "amountMinor": 7750
+    },
+    {
+      "description": "Consulting",
+      "qty": "5",
+      "unitPriceMinor": 15000,
+      "taxMinor": 0,
+      "amountMinor": 75000
+    }
+  ],
+  "notes": "Thank you for your business.",
+  "terms": "",
+  "reference": "",
+  "method": "",
+  "bankDetails": "NTK Hub USD: International Bank USD collection account",
+  "template": {
+    "id": "modern",
+    "name": "Modern Professional",
+    "color": "#087cff",
+    "font": "Arial",
+    "style": "modern",
+    "pageSize": "A4",
+    "logo": "",
+    "stamp": "",
+    "header": "",
+    "footer": "",
+    "signature": "",
+    "labels": {
+      "items": "Items",
+      "customer": "Bill to",
+      "total": "Total"
+    },
+    "sections": {
+      "header": true,
+      "customer": true,
+      "items": true,
+      "tax": true,
+      "payment": true,
+      "footer": true,
+      "signature": true,
+      "qr": false
+    }
+  },
+  "balance": null
+}

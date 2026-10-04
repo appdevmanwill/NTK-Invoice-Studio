@@ -1,0 +1,9 @@
+{
+  "intendedProjectId": "ntk-invoice-studio",
+  "canonicalWorkspace": "ntk-invoice-studio",
+  "prohibitedProjects": [
+    "ntk-api-tester"
+  ],
+  "requiredPlan": "Spark",
+  "note": "Personal Edition: first verified Google user atomically bootstraps; later users require approval. Explicit deployment authorization and Spark/no billing are mandatory."
+}

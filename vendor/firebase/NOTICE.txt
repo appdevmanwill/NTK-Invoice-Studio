@@ -1,0 +1,17 @@
+Firebase JavaScript SDK 12.19.0, Copyright Google LLC and contributors.
+Distributed under Apache License 2.0; LICENSE retains the upstream Apache,
+ISC and Protocol Buffers notices; IDB-LICENSE retains idb ISC terms.
+
+Exactly three official Google CDN modules are vendored: firebase-app,
+firebase-auth and firebase-firestore. Build-time sibling imports are rewritten
+to ./firebase-app.js and development source-map URLs omitted. Production imports
+and the service-worker cache use only same-origin files. No App Check, Storage
+or Functions module is included. Official upstream and local byte hashes and
+the downloaded inputs are retained in evidence/tkt-studio-004a/sdk-provenance.json
+and sdk-upstream; tools/vendor-firebase-runtime.mjs reproduces this transformation.
+
+Official distribution: https://www.gstatic.com/firebasejs/12.19.0/
+Source: https://github.com/firebase/firebase-js-sdk
+License: https://github.com/firebase/firebase-js-sdk/blob/main/LICENSE
+idb: https://github.com/jakearchibald/idb/blob/main/LICENSE
+Release notes: https://firebase.google.com/support/release-notes/js

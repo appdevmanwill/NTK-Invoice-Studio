@@ -1,0 +1,460 @@
+{
+  "verifiedAt": "2026-10-04T15:28:14.347Z",
+  "domains": [
+    {
+      "domain": "ntk-invoice-studio.web.app",
+      "files": [
+        {
+          "path": "index.html",
+          "sha256": "a7948bde817b2d64f15cbd541d5ae391d29da1596cd007290da8c67063e75a74",
+          "bytes": 731,
+          "cacheControl": "max-age=3600"
+        },
+        {
+          "path": "app.js",
+          "sha256": "b6ee5522b06749300197ca77b65ccfa5dc258f27f73a53c157c2cd0220015dfd",
+          "bytes": 72192,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "styles.css",
+          "sha256": "25fa49f811e977d6a57ca3ce3e14c361cb177c51e5515072443fe1c5de391f83",
+          "bytes": 25525,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "sw.js",
+          "sha256": "918c1a931d29ff873c488539a9b4da10a3c1333952da060eae24f2d6cbff3e05",
+          "bytes": 1831,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "manifest.webmanifest",
+          "sha256": "b87caac1ee3a16bd803a013a953e93048c3cd0247aab5674ca4d9d57d880275e",
+          "bytes": 384,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "firebase-config.js",
+          "sha256": "489138b8bd63e94b85aebfd5ccd7b0c78504e7903f5ac0ba56bf3002a415ecb2",
+          "bytes": 228,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "icons/icon.svg",
+          "sha256": "d76073a6f33e929aa2f228f36d907fe5994f542c096c99bbccadcb04dba10593",
+          "bytes": 494,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/firebase/LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687",
+          "bytes": 14096,
+          "cacheControl": "max-age=3600"
+        },
+        {
+          "path": "vendor/firebase/IDB-LICENSE",
+          "sha256": "873a2f333fda393ec3464f4579209b019d98e97c3bf498b10e85f630162fd708",
+          "bytes": 776,
+          "cacheControl": "max-age=3600"
+        },
+        {
+          "path": "vendor/firebase/NOTICE.txt",
+          "sha256": "c4c35c0f7999996255f36f24828ff99665bca42a7569c3f7bd52bc6cb25c6680",
+          "bytes": 1106,
+          "cacheControl": "max-age=3600"
+        },
+        {
+          "path": "js/cloud.js",
+          "sha256": "e3159c473d72c4cab30c4aac9fe2c113b1a80a7e390477394d4e3c2569ca9425",
+          "bytes": 24441,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/local-db.js",
+          "sha256": "077ed08979bea1f1e7c11351804ed1cb1c5a1e379d743ccec6ba3d9b27a7aaaf",
+          "bytes": 9962,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/repositories.js",
+          "sha256": "091bf481da923a4316ca8fa8f3db589f8cdecc87a0880dce0a4ecdf04371a0b3",
+          "bytes": 17330,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/data-service.js",
+          "sha256": "0b180d22fa2975824a6698ea64e92aeb5270213d25a772661863a143038f1a5c",
+          "bytes": 16032,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/sync.js",
+          "sha256": "f9ecb804736ba89d77027ffca35cce2146a0ddd356f44b8c04ca3e7d9103ff50",
+          "bytes": 28633,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/sync-local.js",
+          "sha256": "5d5887402f757981243dbb35e5da420ed901aa0ca19a08444d3202eb5a92dded",
+          "bytes": 4131,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/merge-policy.js",
+          "sha256": "294b9c5900d21b4f3dea94de8867654d987ed6ab7a8b412a9ffb51e3f717e3ca",
+          "bytes": 8567,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/pull.js",
+          "sha256": "cf69ea5ec985f7bda69523a47a0d5c9a3b9288141bfebf5f16b28ed43d2e962b",
+          "bytes": 2982,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/backup.js",
+          "sha256": "afdcb57a6cf69ecf8c03a5ba3945fd0e5388055b65ac58641d4ee66163737366",
+          "bytes": 18604,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/quota.js",
+          "sha256": "dc87a4fd4ae0209c18ea7e2962ad8ff21322141418b17d905a62567b3bd15f11",
+          "bytes": 1658,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/money.js",
+          "sha256": "042cf6c38c0b6791febdacc898354a13180a57fcb025b8d850039a077fa609cb",
+          "bytes": 5317,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/ledger.js",
+          "sha256": "384ff2fd3e7b299a00fd8a07ab8436174ca43e924d6d41a8d0c5608af7ce55c3",
+          "bytes": 34290,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/insights.js",
+          "sha256": "08337aa739dbdb66037e3c16edb6228791b5b5a566d623909b6f6db07c3a8a76",
+          "bytes": 9530,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/templates.js",
+          "sha256": "c7fbe3646ba5bdb4c2a37192986b568931ecb8ac71ad07aaf1a72b3a057fe9be",
+          "bytes": 6336,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/exports.js",
+          "sha256": "30949b84738be6246982044d1efa9cdc71e3b92b66631ce904c29a3052e71863",
+          "bytes": 15932,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/ubl.js",
+          "sha256": "625b065908b7463811a34f997f90b6ff9e4454ccf36e934ce7a3b6206834e638",
+          "bytes": 5043,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/studio-ui.js",
+          "sha256": "32e2378c829d03a7bbc1bc411ff769fcea804bf4214cceec2bca447df4ae9f77",
+          "bytes": 58922,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/exports/pdf.js",
+          "sha256": "88fcb62602bffcf70adf73ca81384a16cdc685f23af396abd10b643afc9929ce",
+          "bytes": 431683,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/exports/office.js",
+          "sha256": "d152cabc4d94be39fe3ecce027c34a50cd4abd3c62d0a8666d639f36204c069d",
+          "bytes": 419235,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/exports/sheet.js",
+          "sha256": "d78f1503f34f5c44dd512f27c6f9aa8bb328afb70837d33c888b9913eeb2c36d",
+          "bytes": 948936,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/exports/zip.js",
+          "sha256": "f671fbe1c8b71bc922e15aa11bce10d2b7e260a2b69366dedfb516a22cac93da",
+          "bytes": 98580,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/exports/image.js",
+          "sha256": "b70900adc3bfd98996e62ba6c56ccefcfe4f3edbb6c450aed46c512fac06471b",
+          "bytes": 12776,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/exports/qr.js",
+          "sha256": "e7a4a8c38292e1b6e4ea59612790a5402c77c0a290c8b3fb69b8863be18222d1",
+          "bytes": 24796,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/exports/NOTICE.txt",
+          "sha256": "9752b12487eed01cb5ec5af17d535ff9da53b7b53951427f0a4d0b732335386f",
+          "bytes": 49238,
+          "cacheControl": "max-age=3600"
+        },
+        {
+          "path": "vendor/firebase/12.19.0/firebase-app.js",
+          "sha256": "6a6a9e389c3b78c3f2a7b1df9e59bbdfd5628ade19e546a8c3b396a5e4126d71",
+          "bytes": 106436,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/firebase/12.19.0/firebase-auth.js",
+          "sha256": "1a66be9607236c56569837be90352d4de83feb3df26dffb81f87525cd36a1277",
+          "bytes": 157031,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/firebase/12.19.0/firebase-firestore.js",
+          "sha256": "8b3ef5a735e932690d1b574d25f2ae50af3dc6e9680d9cb6540234f888232b38",
+          "bytes": 684896,
+          "cacheControl": "public,max-age=3600"
+        }
+      ]
+    },
+    {
+      "domain": "ntk-invoice-studio.firebaseapp.com",
+      "files": [
+        {
+          "path": "index.html",
+          "sha256": "a7948bde817b2d64f15cbd541d5ae391d29da1596cd007290da8c67063e75a74",
+          "bytes": 731,
+          "cacheControl": "max-age=3600"
+        },
+        {
+          "path": "app.js",
+          "sha256": "b6ee5522b06749300197ca77b65ccfa5dc258f27f73a53c157c2cd0220015dfd",
+          "bytes": 72192,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "styles.css",
+          "sha256": "25fa49f811e977d6a57ca3ce3e14c361cb177c51e5515072443fe1c5de391f83",
+          "bytes": 25525,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "sw.js",
+          "sha256": "918c1a931d29ff873c488539a9b4da10a3c1333952da060eae24f2d6cbff3e05",
+          "bytes": 1831,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "manifest.webmanifest",
+          "sha256": "b87caac1ee3a16bd803a013a953e93048c3cd0247aab5674ca4d9d57d880275e",
+          "bytes": 384,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "firebase-config.js",
+          "sha256": "489138b8bd63e94b85aebfd5ccd7b0c78504e7903f5ac0ba56bf3002a415ecb2",
+          "bytes": 228,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "icons/icon.svg",
+          "sha256": "d76073a6f33e929aa2f228f36d907fe5994f542c096c99bbccadcb04dba10593",
+          "bytes": 494,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/firebase/LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687",
+          "bytes": 14096,
+          "cacheControl": "max-age=3600"
+        },
+        {
+          "path": "vendor/firebase/IDB-LICENSE",
+          "sha256": "873a2f333fda393ec3464f4579209b019d98e97c3bf498b10e85f630162fd708",
+          "bytes": 776,
+          "cacheControl": "max-age=3600"
+        },
+        {
+          "path": "vendor/firebase/NOTICE.txt",
+          "sha256": "c4c35c0f7999996255f36f24828ff99665bca42a7569c3f7bd52bc6cb25c6680",
+          "bytes": 1106,
+          "cacheControl": "max-age=3600"
+        },
+        {
+          "path": "js/cloud.js",
+          "sha256": "e3159c473d72c4cab30c4aac9fe2c113b1a80a7e390477394d4e3c2569ca9425",
+          "bytes": 24441,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/local-db.js",
+          "sha256": "077ed08979bea1f1e7c11351804ed1cb1c5a1e379d743ccec6ba3d9b27a7aaaf",
+          "bytes": 9962,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/repositories.js",
+          "sha256": "091bf481da923a4316ca8fa8f3db589f8cdecc87a0880dce0a4ecdf04371a0b3",
+          "bytes": 17330,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/data-service.js",
+          "sha256": "0b180d22fa2975824a6698ea64e92aeb5270213d25a772661863a143038f1a5c",
+          "bytes": 16032,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/sync.js",
+          "sha256": "f9ecb804736ba89d77027ffca35cce2146a0ddd356f44b8c04ca3e7d9103ff50",
+          "bytes": 28633,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/sync-local.js",
+          "sha256": "5d5887402f757981243dbb35e5da420ed901aa0ca19a08444d3202eb5a92dded",
+          "bytes": 4131,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/merge-policy.js",
+          "sha256": "294b9c5900d21b4f3dea94de8867654d987ed6ab7a8b412a9ffb51e3f717e3ca",
+          "bytes": 8567,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/pull.js",
+          "sha256": "cf69ea5ec985f7bda69523a47a0d5c9a3b9288141bfebf5f16b28ed43d2e962b",
+          "bytes": 2982,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/backup.js",
+          "sha256": "afdcb57a6cf69ecf8c03a5ba3945fd0e5388055b65ac58641d4ee66163737366",
+          "bytes": 18604,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/quota.js",
+          "sha256": "dc87a4fd4ae0209c18ea7e2962ad8ff21322141418b17d905a62567b3bd15f11",
+          "bytes": 1658,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/money.js",
+          "sha256": "042cf6c38c0b6791febdacc898354a13180a57fcb025b8d850039a077fa609cb",
+          "bytes": 5317,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/ledger.js",
+          "sha256": "384ff2fd3e7b299a00fd8a07ab8436174ca43e924d6d41a8d0c5608af7ce55c3",
+          "bytes": 34290,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/insights.js",
+          "sha256": "08337aa739dbdb66037e3c16edb6228791b5b5a566d623909b6f6db07c3a8a76",
+          "bytes": 9530,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/templates.js",
+          "sha256": "c7fbe3646ba5bdb4c2a37192986b568931ecb8ac71ad07aaf1a72b3a057fe9be",
+          "bytes": 6336,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/exports.js",
+          "sha256": "30949b84738be6246982044d1efa9cdc71e3b92b66631ce904c29a3052e71863",
+          "bytes": 15932,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/ubl.js",
+          "sha256": "625b065908b7463811a34f997f90b6ff9e4454ccf36e934ce7a3b6206834e638",
+          "bytes": 5043,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "js/studio-ui.js",
+          "sha256": "32e2378c829d03a7bbc1bc411ff769fcea804bf4214cceec2bca447df4ae9f77",
+          "bytes": 58922,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/exports/pdf.js",
+          "sha256": "88fcb62602bffcf70adf73ca81384a16cdc685f23af396abd10b643afc9929ce",
+          "bytes": 431683,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/exports/office.js",
+          "sha256": "d152cabc4d94be39fe3ecce027c34a50cd4abd3c62d0a8666d639f36204c069d",
+          "bytes": 419235,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/exports/sheet.js",
+          "sha256": "d78f1503f34f5c44dd512f27c6f9aa8bb328afb70837d33c888b9913eeb2c36d",
+          "bytes": 948936,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/exports/zip.js",
+          "sha256": "f671fbe1c8b71bc922e15aa11bce10d2b7e260a2b69366dedfb516a22cac93da",
+          "bytes": 98580,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/exports/image.js",
+          "sha256": "b70900adc3bfd98996e62ba6c56ccefcfe4f3edbb6c450aed46c512fac06471b",
+          "bytes": 12776,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/exports/qr.js",
+          "sha256": "e7a4a8c38292e1b6e4ea59612790a5402c77c0a290c8b3fb69b8863be18222d1",
+          "bytes": 24796,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/exports/NOTICE.txt",
+          "sha256": "9752b12487eed01cb5ec5af17d535ff9da53b7b53951427f0a4d0b732335386f",
+          "bytes": 49238,
+          "cacheControl": "max-age=3600"
+        },
+        {
+          "path": "vendor/firebase/12.19.0/firebase-app.js",
+          "sha256": "6a6a9e389c3b78c3f2a7b1df9e59bbdfd5628ade19e546a8c3b396a5e4126d71",
+          "bytes": 106436,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/firebase/12.19.0/firebase-auth.js",
+          "sha256": "1a66be9607236c56569837be90352d4de83feb3df26dffb81f87525cd36a1277",
+          "bytes": 157031,
+          "cacheControl": "public,max-age=3600"
+        },
+        {
+          "path": "vendor/firebase/12.19.0/firebase-firestore.js",
+          "sha256": "8b3ef5a735e932690d1b574d25f2ae50af3dc6e9680d9cb6540234f888232b38",
+          "bytes": 684896,
+          "cacheControl": "public,max-age=3600"
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

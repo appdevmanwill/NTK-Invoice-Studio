@@ -1,0 +1,126 @@
+{
+  "schema": "ntk-commercial-document/1",
+  "appVersion": "2.2.1",
+  "id": "5ead8740-3d28-4ee4-930d-a5af901cac6f",
+  "docType": "invoice",
+  "title": "Invoice",
+  "number": "INV-2026-5EAD8740",
+  "issueDate": "2026-10-04",
+  "dueDate": "2026-10-10",
+  "status": "issued",
+  "currency": "NGN",
+  "sourceId": "",
+  "sourceNumber": "",
+  "customer": {
+    "id": "c1",
+    "name": "Enifome Global Ltd",
+    "country": "United Kingdom",
+    "currency": "GBP",
+    "email": "accounts@example.co.uk",
+    "status": "Active",
+    "balance": 0,
+    "sample": true,
+    "workspaceId": "ntk-invoice-studio",
+    "createdAt": "2026-10-04T14:21:26.102Z",
+    "createdBy": null,
+    "updatedAt": "2026-10-04T14:21:26.102Z",
+    "updatedBy": null,
+    "revision": 1,
+    "syncVersion": 0,
+    "lastSyncedAt": null,
+    "lastSyncedRevision": 1,
+    "lastSyncedSnapshot": {
+      "id": "c1",
+      "name": "Enifome Global Ltd",
+      "country": "United Kingdom",
+      "currency": "GBP",
+      "email": "accounts@example.co.uk",
+      "status": "Active",
+      "balance": 0,
+      "sample": true
+    },
+    "lastSyncedDeletedAt": null,
+    "deletedAt": null,
+    "deviceId": "13750029-4378-4801-a23e-a42b8841f9d1",
+    "_collection": "customers"
+  },
+  "business": {
+    "name": "NTK Hub Nigeria",
+    "address": "Lagos",
+    "bankDetails": "NTK Hub NGN\nBusiness Bank\nNGN business account"
+  },
+  "totals": {
+    "currency": "NGN",
+    "exponent": 2,
+    "lines": [
+      {
+        "amountMinor": 10000,
+        "taxMinor": 750,
+        "grossMinor": 10000,
+        "discountMinor": 0,
+        "taxMode": "exclusive"
+      }
+    ],
+    "subtotalMinor": 10000,
+    "taxMinor": 750,
+    "withholdingMinor": 0,
+    "totalMinor": 10750,
+    "subtotalDecimal": "100.00",
+    "taxDecimal": "7.50",
+    "totalDecimal": "107.50",
+    "subtotal": 100,
+    "tax": 7.5,
+    "total": 107.5
+  },
+  "lines": [
+    {
+      "description": "Àdá & Co — Support",
+      "qty": "1",
+      "unitPriceMinor": 10000,
+      "taxMinor": 750,
+      "amountMinor": 10000
+    }
+  ],
+  "notes": "",
+  "terms": "",
+  "reference": "",
+  "method": "",
+  "bankDetails": "NTK Hub NGN\nBusiness Bank\nNGN business account",
+  "template": {
+    "id": "modern",
+    "name": "Modern Professional",
+    "color": "#087cff",
+    "font": "Arial",
+    "style": "modern",
+    "logo": "",
+    "stamp": "",
+    "pageSize": "A4",
+    "header": "",
+    "footer": "",
+    "signature": "",
+    "labels": {
+      "items": "Items",
+      "customer": "Bill to",
+      "total": "Total"
+    },
+    "sections": {
+      "header": true,
+      "customer": true,
+      "items": true,
+      "tax": true,
+      "payment": true,
+      "footer": true,
+      "signature": true,
+      "qr": false
+    }
+  },
+  "balance": {
+    "totalMinor": 10750,
+    "paidMinor": 0,
+    "creditsMinor": 0,
+    "debitsMinor": 0,
+    "writeOffMinor": 0,
+    "balanceMinor": 10750,
+    "status": "issued"
+  }
+}

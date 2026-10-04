@@ -1,0 +1,360 @@
+{
+  "authority": "Current extracted 2.2.0 working directory, accepted 004 candidate",
+  "baselineFiles": 158,
+  "changes": [
+    {
+      "path": "AGENTS.md",
+      "status": "modified",
+      "baselineSha256": "3eab21055a1a0ad54a0a990da49182334cc992af9def3fe83be68e01b757d594",
+      "currentSha256": "17ec509b1eb40013408752fcc13a37e1cfac952712d134917af84719c4d0ebf3"
+    },
+    {
+      "path": "app.js",
+      "status": "modified",
+      "baselineSha256": "15f0a26ed36e7ad87ea9303e429905061e55145a4f4b95ab92f0f9517e4cb2c6",
+      "currentSha256": "22b40819896b4a007e92b27fa21eefac603cb0340d5da3ee7723cba56075d586"
+    },
+    {
+      "path": "docs/002D_BUILD_HANDOFF_HISTORICAL.md",
+      "status": "modified",
+      "baselineSha256": "173a8dc1a72f002decbaefc3109e31a053d3153a25bb0fad69198d2b6b3df5ae",
+      "currentSha256": "65bd0ba0fc08f166ed434f9d4fb2bb2361c4d71ce155ec35c81312eee6cec4ba"
+    },
+    {
+      "path": "docs/002E_CORRECTION_PLAN.md",
+      "status": "modified",
+      "baselineSha256": "cea09a17f2f5a46819a9d48cb6bcd9739a30d83fd8df1b59ce150ae0885d03ef",
+      "currentSha256": "447b3ce1eaa771626138ac38103fa839405ee35e309a47187ef196bdab5a9e5a"
+    },
+    {
+      "path": "docs/002E_PROGRESS.md",
+      "status": "modified",
+      "baselineSha256": "5192ca36ed2286190c7c2463395e37bf8e01b8b8841bf2b171885accd90cddf5",
+      "currentSha256": "7f2c38a54f8e1fcd48dcd55ba6e79e733976f13077516c4e93914e2456a3e820"
+    },
+    {
+      "path": "docs/AGENT_REVIEW_AND_COMPLETION_PROMPT.md",
+      "status": "modified",
+      "baselineSha256": "a002538934d2731a0ab65b87d7ef682d92c7c2e21167cb05baaaae4874798e9f",
+      "currentSha256": "9d084686d26252976cc449c76811b891ea17bc6a1c31bbc138cad0093433b3b7"
+    },
+    {
+      "path": "docs/AUTH_AND_GOVERNANCE_CANON.md",
+      "status": "modified",
+      "baselineSha256": "713a77755f5fdf3d21c38374b9def6c69b216649d08dbd96ea1112c69fce3b9d",
+      "currentSha256": "3c5bb6e409a570542f9a346bd1c09835571221a923067cbcd9abe05a478d1184"
+    },
+    {
+      "path": "docs/CODEX_INDEPENDENT_SECURITY_DATA_INTEGRITY_AUDIT.md",
+      "status": "modified",
+      "baselineSha256": "7868d09b247098d5a80fb3309ac417c78cffc0dfd9665a63355ba98a560eefc8",
+      "currentSha256": "0d546ec1c0f86240c12e6b785a924a21bbdc84400b17b6b557891f9f49277e90"
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "status": "modified",
+      "baselineSha256": "46a681fa9a0f4b6a02778e1dab910e504e7f5043426cd2854bd4dbf8c25eeaee",
+      "currentSha256": "dcae2fbe46c063237f3c4746e401911084a91bcbf63253bb81ea2d1762d5dcd1"
+    },
+    {
+      "path": "docs/DESIGN_IMPLEMENTATION_STATUS.md",
+      "status": "modified",
+      "baselineSha256": "d9202d6d135a2e6a1fec22121f0420558bcd293f57aed1572e5b4883947ce896",
+      "currentSha256": "5000fa6b3341360e0c7c566b12b4e69181b7d8e4db1f75613deb80e89c016f22"
+    },
+    {
+      "path": "docs/FINAL_DESIGN_HANDOFF.md",
+      "status": "modified",
+      "baselineSha256": "d45fd4941939922563c8e4c6e260e9456ce4ca5588f0cff09ab651dc4f8ad52c",
+      "currentSha256": "fcd9904d436f78edb84641c054e9cb3a430e6c08a4cdb8fe644873f054d3ed6d"
+    },
+    {
+      "path": "docs/FIREBASE_SDK_MAINTENANCE.md",
+      "status": "modified",
+      "baselineSha256": "878331e52dc9a44d99e8cf40475f215a8e9b44a50420a48ade04822a4da104a5",
+      "currentSha256": "5603f075aeb75e9ced5f3917c55793258c02a5179c5f7dcba6734ff9e34ec4a2"
+    },
+    {
+      "path": "docs/FIREBASE_SPARK_GUARDRAILS.md",
+      "status": "modified",
+      "baselineSha256": "cf2efa6ace9879f49ecdc5e66018df318e4f57ed470a87ab11c26dd40cdeacf8",
+      "currentSha256": "30e14ad12f20b5e21373ae2a202a052f50a09222858b1fbf6821eb8fe20d4b0b"
+    },
+    {
+      "path": "docs/FIREBASE_SPARK_SETUP.md",
+      "status": "modified",
+      "baselineSha256": "d5168254537a528c3b0c9ad4423bf2ada87caefa683e9fc20865f0ff16f59a80",
+      "currentSha256": "5334d4395056ff2083053bf395d740b56f42a17a7024d234750f3fec2829511e"
+    },
+    {
+      "path": "docs/NTK_INVOICE_STUDIO_MASTER_CANON_v2.md",
+      "status": "modified",
+      "baselineSha256": "f93bf263fe16e64eaf85d83b7cd175913a144b9398bfedf776bb79de9dc19fdc",
+      "currentSha256": "7cd02de629c410556e2b9b429209c2e5d5b4fdcb12bceaf002bc8c6d9398ab96"
+    },
+    {
+      "path": "docs/PERSONAL_EDITION_ARCHITECTURE.md",
+      "status": "modified",
+      "baselineSha256": "fbc9e94fcc3c18db33f6033a5d54cea089dcde46f4a9f3c7d595828f163f0603",
+      "currentSha256": "2f980317e33513309efca450bf41c12cc0f9836c8159d51c57809daecc3e43b2"
+    },
+    {
+      "path": "docs/PRE_ZCODE_VALIDATION_STATUS.md",
+      "status": "modified",
+      "baselineSha256": "e0ca4b65473047e9bfa9606561e601dd57cf08383bda43bf601a0e6f95378b3f",
+      "currentSha256": "15abc7b8025875f5ea2b03efb0415209a87a6b097edc2aef775084d0112d9b8b"
+    },
+    {
+      "path": "docs/SYNC_PROTOCOL_002E.md",
+      "status": "modified",
+      "baselineSha256": "c803518f2b2f28624bf75b3c221d70caedc79d7d08ea52589fc216c87ae5245e",
+      "currentSha256": "0ed50658149f3c213105df0f5df0c9e9c21e588d4245cab57c6580f67c357d71"
+    },
+    {
+      "path": "docs/THIRD_PARTY_NOTICES.md",
+      "status": "modified",
+      "baselineSha256": "4b089bfea8c64dffc682f9c82a1928eb028591b7b72f6f47599ce72c4fc61cff",
+      "currentSha256": "59cd2c90ad5d02fafc07761604de4cb8de756a60cfdb732f9c263c8a47e03d39"
+    },
+    {
+      "path": "docs/TKT-STUDIO-001_ACCEPTANCE.md",
+      "status": "modified",
+      "baselineSha256": "6c7fb2ee5f4759b548adcc4d0681a27bfbdc380a8350ce4bcd5270fff812396b",
+      "currentSha256": "04457d182b7c7d660f58d15ecab8f2b6ba1f79e8611d9c189dea843f85787a2d"
+    },
+    {
+      "path": "docs/TKT-STUDIO-004-EXPORTS.md",
+      "status": "modified",
+      "baselineSha256": "688f229da6e10fd649a790882d13eb2f205aed8f7f252d8908be00a05863a32d",
+      "currentSha256": "d99554a761ec8923daab0d5de3616dfaf7256c8473208f4379c28e80a1cec2f2"
+    },
+    {
+      "path": "docs/TKT-STUDIO-004-MIGRATION.md",
+      "status": "modified",
+      "baselineSha256": "c0fb7274e8690cacd63fcca111ac14f57e80e2b91e84e7e58f06aaa4b9fa70ed",
+      "currentSha256": "6e2c5c5de12ad7b1d717e514b7b4cbe16350186b4a820d0b5985864a9c3f42f2"
+    },
+    {
+      "path": "docs/TKT-STUDIO-004-SECURITY-PERFORMANCE.md",
+      "status": "modified",
+      "baselineSha256": "86890d235534898d842418930e6bbc732f47480a7010639e516272d1da81f1ee",
+      "currentSha256": "dbeeff3180a8ecff2e816dc26e9e051b0e6241d79feb77a6d0e09f5a37ac356e"
+    },
+    {
+      "path": "docs/ZCODE_START_HERE_TKT-STUDIO-001.md",
+      "status": "modified",
+      "baselineSha256": "1944d5022d0670f5bae678b3e1fc16063db1a3ecdb8fe00f1a39f0f0ba79ec75",
+      "currentSha256": "08bd640d4a1da0b2a828394aa4637358888429103efc6559966b7d5599e568c6"
+    },
+    {
+      "path": "FEATURES.md",
+      "status": "modified",
+      "baselineSha256": "79603f6c4be6ee3cb8a8038fb82eef0106b676cc06aeff9a14699e782d821479",
+      "currentSha256": "7f2f23ce820d11d20745a02c2e789b94294e1e8e0cbe19bb9066364e82e71959"
+    },
+    {
+      "path": "FINAL_SPARK_PERSONAL_HANDOFF.md",
+      "status": "modified",
+      "baselineSha256": "cc0983186b4ace20f5b9763663f7061d89642c8da1b7b947096e36894e40e757",
+      "currentSha256": "bd12e05a00159692fbc7509c2590eec4f70ecb6cc91aa098aa3ca7095a6730a2"
+    },
+    {
+      "path": "firestore.rules",
+      "status": "modified",
+      "baselineSha256": "f4a1b51c04d300bb915ca0fa21e1c31fb13209b4ddd00c9def560dd07568552f",
+      "currentSha256": "859a7b776b2fe734619d4dd06d27a48503c33ad21e6a40e4eac377eb0a872b89"
+    },
+    {
+      "path": "js/backup.js",
+      "status": "modified",
+      "baselineSha256": "0505ca3b5d4df9f4edb4f8f1340280149b5f7ae7a7cf21a91f91567dcd273322",
+      "currentSha256": "afdcb57a6cf69ecf8c03a5ba3945fd0e5388055b65ac58641d4ee66163737366"
+    },
+    {
+      "path": "js/cloud.js",
+      "status": "modified",
+      "baselineSha256": "8d00a9231899a6c54f8e82ed231ed49244fde6cae6165092351f9d18a5929a22",
+      "currentSha256": "97d38e1ef9ae4e947d93e4c45e6f7a31cd1496341320d78a161bd1d49349dbcb"
+    },
+    {
+      "path": "js/exports.js",
+      "status": "modified",
+      "baselineSha256": "ff0d5b1edf1c7c8a621b5a8f2063060d331c414b589ebbb40a2796ae4b6bb36d",
+      "currentSha256": "30949b84738be6246982044d1efa9cdc71e3b92b66631ce904c29a3052e71863"
+    },
+    {
+      "path": "js/ledger.js",
+      "status": "modified",
+      "baselineSha256": "2857202d82c233e53557333ecd43856f91ff0c77288ba3a806375eb909fbfabf",
+      "currentSha256": "384ff2fd3e7b299a00fd8a07ab8436174ca43e924d6d41a8d0c5608af7ce55c3"
+    },
+    {
+      "path": "js/studio-ui.js",
+      "status": "modified",
+      "baselineSha256": "b31e9638bffb4ac60ed046c1d4e341e485597bab8a8f82ecc90d9b83f1be8c17",
+      "currentSha256": "32e2378c829d03a7bbc1bc411ff769fcea804bf4214cceec2bca447df4ae9f77"
+    },
+    {
+      "path": "package-lock.json",
+      "status": "modified",
+      "baselineSha256": "3789b2b44df727494d012c9f9d160e81f050777e358a43400ef4312f3dfd1a00",
+      "currentSha256": "d764c5c017a66f3c022a86239458dc185a0222121d4786b2588fd20fcb17f4a1"
+    },
+    {
+      "path": "package.json",
+      "status": "modified",
+      "baselineSha256": "469adff3215f9b6f9fa59d6dde253d81df622ce1423582203840ed65c8709965",
+      "currentSha256": "df17a329f9cbb5cab309c2e5d264a70368ba6330af93e675c46aafac85fa667f"
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "baselineSha256": "7de9ddcb2e8a3ab718553447b8404b2c120f359a0837053edfcb36e18f7a72cc",
+      "currentSha256": "306433c043b346b5623218d579fbc2347f192c32682adb34641ab5a50540b44c"
+    },
+    {
+      "path": "REVIEW_HANDOFF.md",
+      "status": "modified",
+      "baselineSha256": "491ba8045eb122bad4a6a77498c4db4f14820080c7dc6879011cf9a0376920d1",
+      "currentSha256": "65f9e0782b5acc195b3c20e6414ade18446b310213d929c3f520d251191eb43f"
+    },
+    {
+      "path": "START_HERE_ZCODE.md",
+      "status": "modified",
+      "baselineSha256": "4daebd9e2474b4986773b58fe71b81b809a7e98159ffd843600b23bedcfd23c7",
+      "currentSha256": "0c9a774b3d4ecfd1ccc399dd6e3d0c4a2822609ebaf0a6801ebf365872a6688c"
+    },
+    {
+      "path": "sw.js",
+      "status": "modified",
+      "baselineSha256": "6b3fd57a3d79504b3838bc7a6afcd453f59f55d1801cf1a2b98366375f9a17e0",
+      "currentSha256": "918c1a931d29ff873c488539a9b4da10a3c1333952da060eae24f2d6cbff3e05"
+    },
+    {
+      "path": "tests/e2e/corrective.e2e.spec.mjs",
+      "status": "modified",
+      "baselineSha256": "87193bebbe9eb78d4e6c0734991ec2e9f84cdf7e30af8fc7a0e5cdf16b628984",
+      "currentSha256": "3ca308dc43fba4e0eef6dd609ffdc262f4f929a0701f7e3c2948d24acd3a03a0"
+    },
+    {
+      "path": "tests/rules/firestore.rules.test.mjs",
+      "status": "modified",
+      "baselineSha256": "514b9e18fcf3967c993abe207c3eee0ba4f709e26a2d80ee9a269ec1898c1624",
+      "currentSha256": "af6b827a378b88345b1402f845e6dc0189caa82b39437cfcb99fb0ecf1008200"
+    },
+    {
+      "path": "tests/rules/product.rules.test.mjs",
+      "status": "modified",
+      "baselineSha256": "08bf0148d63a2ded080b3df05d138042bab361d8d6b59fd717b65b2cd6c7e744",
+      "currentSha256": "84ffb038db76c5245d3b5107badb4589ac7dd76c85f4f563fe2286d0f0f310b8"
+    },
+    {
+      "path": "tools/checks.mjs",
+      "status": "modified",
+      "baselineSha256": "0916166478e7d2f826dbfe07f429bb49344166976e96f97acd29fef6b4a7bc48",
+      "currentSha256": "b332e6dab47d9a589d8304b26437ce6ebd2bd6d25213f6f91ff3e95ffa036814"
+    },
+    {
+      "path": "tools/make-review-zip.mjs",
+      "status": "modified",
+      "baselineSha256": "2f3feedecad531598847b0a22f64ce2228f5b6038d95426d870484d36f6a9e88",
+      "currentSha256": "3dd0c4027bd3b66ec2aad748a0ad1fc39d7fab696048f354e7847176cbb1700b"
+    },
+    {
+      "path": "tools/run-e2e-tests.mjs",
+      "status": "modified",
+      "baselineSha256": "3cad38a8790209768bbd892f75e36c1df434546d417ed6a17f3df6df4c4f8199",
+      "currentSha256": "03062f6548a4ee273afdca76448289424983175a413ffbd9d482a396021f2c33"
+    },
+    {
+      "path": "tools/source-change-report.mjs",
+      "status": "modified",
+      "baselineSha256": "f73e61c2266408b7d7758ed36a8ca7c883ec53acf53830a5be0600b46a67ca3e",
+      "currentSha256": "be713c7f63ca96fa7b0252803ad49d263d02f87d582b5dfb513c69ca805607ed"
+    },
+    {
+      "path": "tools/stage-hosting.mjs",
+      "status": "modified",
+      "baselineSha256": "af60cfcb8cb70e627f82f04cdddd4d8162db9e784e1bd59fa46928d0e2220e95",
+      "currentSha256": "2355f4252167df9af523a98450dfd5c8d21da3f2e6f38f588f697f389a6cdc55"
+    },
+    {
+      "path": "vendor/firebase/12.4.0/firebase-app.js",
+      "status": "removed",
+      "baselineSha256": "f1566138227e01ae6d9b58dc6df0c77647af9ac97fce5d5833f3df59db7b7f55"
+    },
+    {
+      "path": "vendor/firebase/12.4.0/firebase-auth.js",
+      "status": "removed",
+      "baselineSha256": "2f183f37e01ddef190ac38944c79c144275721ec3e3d2472b3422150baa1d0fa"
+    },
+    {
+      "path": "vendor/firebase/12.4.0/firebase-firestore.js",
+      "status": "removed",
+      "baselineSha256": "bf89758cec7b5df574b32913e80d1c28bf768f4365db4c1e4ec3cace75c9c696"
+    },
+    {
+      "path": "vendor/firebase/NOTICE.txt",
+      "status": "modified",
+      "baselineSha256": "289c092d4206afb9cf0468404434fe47b05cca921c37c15dca209a2d8a7d3029",
+      "currentSha256": "c4c35c0f7999996255f36f24828ff99665bca42a7569c3f7bd52bc6cb25c6680"
+    },
+    {
+      "path": "docs/TKT-STUDIO-004A-CORRECTIONS.md",
+      "status": "added",
+      "currentSha256": "42387ebe4ecc7ecb025daf87cd18d06ba9f5f606f2278882737dac46f90fc744"
+    },
+    {
+      "path": "docs/TKT-STUDIO-004A-SECURITY-DEPENDENCIES.md",
+      "status": "added",
+      "currentSha256": "97eb298fcc347d6c2d3383163db167b7b4d121392aa414859c4ad09bdf9e042b"
+    },
+    {
+      "path": "tools/dependency-scope-report.mjs",
+      "status": "added",
+      "currentSha256": "b1751e5c94d5c2e114be080b2c0917a5c0cc5e50638c64f30db0d1d2457bc612"
+    },
+    {
+      "path": "tools/vendor-firebase-runtime.mjs",
+      "status": "added",
+      "currentSha256": "9a29dfe4678b4d3ed048b2976e042caa2ce2d4c8847efd20849d58ed8569ebd0"
+    },
+    {
+      "path": "tests/e2e/final-corrective.e2e.spec.mjs",
+      "status": "added",
+      "currentSha256": "ffaf074dab94426b4ea285ecad32eb63e3a7e1f4e084cb7e39acd43391e0a6bf"
+    },
+    {
+      "path": "tests/local/final-corrective.test.mjs",
+      "status": "added",
+      "currentSha256": "20e547319e9fd78ce4bbf87b504792faba33d5a2259fba9afcd867252d375b90"
+    },
+    {
+      "path": "tests/local/firebase-version.test.mjs",
+      "status": "added",
+      "currentSha256": "2f1c84c04effb52b65c3fdf2d58a422cc604d877c6a1b878886d749537f0e5c8"
+    },
+    {
+      "path": "vendor/firebase/12.19.0/firebase-app.js",
+      "status": "added",
+      "currentSha256": "6a6a9e389c3b78c3f2a7b1df9e59bbdfd5628ade19e546a8c3b396a5e4126d71"
+    },
+    {
+      "path": "vendor/firebase/12.19.0/firebase-auth.js",
+      "status": "added",
+      "currentSha256": "1a66be9607236c56569837be90352d4de83feb3df26dffb81f87525cd36a1277"
+    },
+    {
+      "path": "vendor/firebase/12.19.0/firebase-firestore.js",
+      "status": "added",
+      "currentSha256": "8b3ef5a735e932690d1b574d25f2ae50af3dc6e9680d9cb6540234f888232b38"
+    },
+    {
+      "path": "HANDOFFS/TKT-STUDIO-004A-FINAL-CORRECTIVE-HANDOFF.md",
+      "status": "added",
+      "currentSha256": "bfb7ed8d5bcb785d4fb17bc0d671787ecd2b31b0b991db26ca69a3d802f40961"
+    }
+  ],
+  "productionMutation": false,
+  "masterPromotion": false
+}

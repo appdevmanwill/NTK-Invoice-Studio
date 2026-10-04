@@ -1,0 +1,60 @@
+{
+  "tests": 9,
+  "passed": 9,
+  "results": [
+    {
+      "file": "credit_note.xml",
+      "schema": "CreditNote",
+      "passed": true,
+      "errors": ""
+    },
+    {
+      "file": "debit_note.xml",
+      "schema": "DebitNote",
+      "passed": true,
+      "errors": ""
+    },
+    {
+      "file": "delivery_note.xml",
+      "schema": "DespatchAdvice",
+      "passed": true,
+      "errors": ""
+    },
+    {
+      "file": "invoice.xml",
+      "schema": "Invoice",
+      "passed": true,
+      "errors": ""
+    },
+    {
+      "file": "proforma.xml",
+      "schema": "Invoice",
+      "passed": true,
+      "errors": ""
+    },
+    {
+      "file": "quotation.xml",
+      "schema": "Quotation",
+      "passed": true,
+      "errors": ""
+    },
+    {
+      "file": "receipt.xml",
+      "schema": "ApplicationResponse",
+      "passed": true,
+      "errors": ""
+    },
+    {
+      "file": "sales_order.xml",
+      "schema": "Order",
+      "passed": true,
+      "errors": ""
+    },
+    {
+      "file": "write_off.xml",
+      "schema": "ApplicationResponse",
+      "passed": true,
+      "errors": ""
+    }
+  ]
+}

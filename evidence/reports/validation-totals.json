@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-10-04T14:24:05.567Z",
+  "quick": false,
+  "testOutcomes": {
+    "local": {
+      "tests": 266,
+      "pass": 266,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "rules": {
+      "tests": 107,
+      "pass": 107,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "e2e": {
+      "tests": 57,
+      "pass": 57,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "gates": [
+    {
+      "gate": "Static checks",
+      "count": 40,
+      "kind": "checks"
+    },
+    {
+      "gate": "ESLint",
+      "count": 0,
+      "kind": "problems (0 = pass)"
+    },
+    {
+      "gate": "Local IndexedDB tests",
+      "count": 266,
+      "kind": "tests"
+    },
+    {
+      "gate": "Firestore rules tests",
+      "count": 107,
+      "kind": "tests"
+    },
+    {
+      "gate": "E2E browser tests",
+      "count": 57,
+      "kind": "tests"
+    }
+  ],
+  "staticChecks": {
+    "passedLines": 40,
+    "uniqueIds": 40,
+    "duplicateIds": 0,
+    "note": "002D §11A: raw 002C baseline was 37 labels carrying 11 duplicates (raw programmatic total 209); labels are now enforced-unique."
+  },
+  "gateOutputs": [
+    {
+      "name": "Static checks",
+      "status": 0,
+      "tail": "  race tests: in-transaction barriers, no queue-removal interception\nPASS  sync finalization: intent tokens, atomic multi-store ack, orphan self-heal\nPASS  deployment gate: mandatory target and non-mutating owner boundary\nPASS  002E package hygiene: version roots, upstream notices and no obsolete mutation helpers\n================================================================\n40/40 checks passed\n"
+    },
+    {
+      "name": "ESLint",
+      "status": 0,
+      "tail": ""
+    },
+    {
+      "name": "Local data-layer tests",
+      "status": 0,
+      "tail": "geOldTombstones removes only fully-synced tombstones past the window (22.3966ms)\n✔ stale-device guard: push against a moved cloud merges first instead of overwriting (17.7366ms)\n✔ stale-device guard: direct push attempt against moved cloud with financial data conflicts (no overwrite) (24.6383ms)\nℹ tests 266\nℹ suites 0\nℹ pass 266\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 86009.3051\n"
+    },
+    {
+      "name": "Firestore rules tests (emulator)",
+      "status": 0,
+      "tail": "256ms)\nℹ tests 107\nℹ suites 0\nℹ pass 107\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 55017.9031\n+  Script exited successfully (code 0)\r\ni  emulators: Shutting down emulators.\r\ni  firestore: Stopping Firestore Emulator\r\n!  Firestore Emulator has exited upon receiving signal: SIGINT\r\ni  hub: Stopping emulator hub\r\ni  logging: Stopping Logging Emulator\r\n\n\n✔ Firestore rules tests passed\n"
+    },
+    {
+      "name": "E2E browser suite (emulators)",
+      "status": 0,
+      "tail": "ed 0\nℹ todo 0\nℹ duration_ms 276834.8123\n+  Script exited successfully (code 0)\r\ni  emulators: Shutting down emulators.\r\ni  hosting: Stopping Hosting Emulator\r\ni  firestore: Stopping Firestore Emulator\r\n!  Firestore Emulator has exited upon receiving signal: SIGINT\r\ni  auth: Stopping Authentication Emulator\r\ni  hub: Stopping emulator hub\r\ni  logging: Stopping Logging Emulator\r\n\n\n✔ E2E suite passed\n"
+    }
+  ],
+  "grandTotal": 470,
+  "allGreen": true,
+  "note": "Grand total is the ARITHMETIC SUM of the numeric gate counts above (static check count + eslint problems(0) + local + rules + e2e test passes). ESLint is a gate with count 0 problems, included in the sum per the counting rule."
+}
