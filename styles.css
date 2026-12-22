@@ -97,3 +97,12 @@ label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bot
 .local-storage-notice h1{font-size:clamp(1.3rem,4vw,1.8rem);margin:0 0 .5rem}
 .local-storage-notice p{margin:0 0 1rem}
 .local-storage-notice .btn{margin:.25rem .5rem .25rem 0}
+/* Preserve the original landing layout while keeping its header and dark hero legible on narrow screens. */
+@media(max-width:720px){
+ .public-page:has(>.hero){background:linear-gradient(180deg,#06162d,#0a2242)}
+ .public-page:has(>.hero)>.public-content{background:var(--bg)}
+ .public-page:has(>.hero)>.public-nav{height:auto;min-height:72px;flex-wrap:wrap;gap:12px;padding:14px 18px}
+ .public-page:has(>.hero)>.public-nav .brand-lockup{width:100%;flex:none}
+ .public-page:has(>.hero)>.public-nav .actions{margin:0;width:100%}
+ .public-page:has(>.hero)>.public-nav .actions .btn{flex:1;white-space:nowrap}
+}

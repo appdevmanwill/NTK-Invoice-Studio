@@ -1,6 +1,6 @@
 # NTK Invoice Studio — Free Local Edition
 
-A free, browser-based invoice and small-business document workspace. No account, backend, cloud sync, billing or subscription is required. Open the GitHub Pages site in a modern browser, then use Settings to enter your own company details and Customers to add clients.
+A free, browser-based invoice and small-business document workspace. No account, backend, cloud sync, billing or subscription is required. Open the GitHub Pages site in a modern browser, select Open Invoice Studio, then use Settings to enter your own company details and Customers to add clients.
 
 - Create and issue invoices, quotations, pro-formas, sales orders and delivery notes; record payments, receipts, credit/debit adjustments, expenses, and recurring drafts.
 - Choose document templates, upload a local logo/stamp, and export documents in PDF and other supported formats.

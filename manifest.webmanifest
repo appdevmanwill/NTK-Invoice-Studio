@@ -1,7 +1,7 @@
 {
   "name": "NTK Invoice Studio \u2014 Free Local Edition",
   "short_name": "NTK Invoice Studio",
-  "description": "NTK Invoice Studio by NTK Hub \u00e2\u20ac\u201d Your Personal Premium Edition.",
+  "description": "NTK Invoice Studio by NTK Hub - Free Local Edition.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
