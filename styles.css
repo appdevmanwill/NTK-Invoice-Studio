@@ -97,12 +97,50 @@ label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bot
 .local-storage-notice h1{font-size:clamp(1.3rem,4vw,1.8rem);margin:0 0 .5rem}
 .local-storage-notice p{margin:0 0 1rem}
 .local-storage-notice .btn{margin:.25rem .5rem .25rem 0}
-/* Preserve the original landing layout while keeping its header and dark hero legible on narrow screens. */
+/* Homepage audit: the navy masthead follows real content height in every theme.
+   Preserve the existing hero/artwork and six-card design. */
+.landing-page{background:var(--bg)}
+.landing-masthead{background:linear-gradient(180deg,#06162d,#0a2242)}
+.landing-page .public-content{margin:0 auto;padding-top:18px}
+.landing-page .hero{padding-bottom:40px}
+.landing-page .public-nav .brand-lockup{flex-shrink:0}
+.landing-page .public-nav .links{gap:clamp(12px,1.7vw,24px)}
+.landing-page .public-nav .links a{min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.landing-page .btn{min-height:44px}
+.landing-page .btn.primary{background:linear-gradient(135deg,#075dc9,#2458c5)}
+.landing-page :is(a,button,input,select):focus-visible{outline:3px solid #54aaf8;outline-offset:3px}
+.landing-page .public-content :is(a,button,input,select):focus-visible{outline-color:#176ac1}
+[data-theme="dark"] .landing-page .public-content :is(a,button,input,select):focus-visible{outline-color:#69c3ff}
+.landing-page .public-card h2{font-size:14px;line-height:1.45;margin:0 0 2px}
+.landing-page .public-card :is(input,select){min-height:44px}
+.landing-page .hero-art .example-label{position:absolute;left:2px;top:78px;font-size:11px;line-height:1.4;color:#d8e7fb;font-weight:600;z-index:2}
+.landing-page .hero-art .currency-float{z-index:2}
+@media(max-width:1180px){
+ .landing-page .public-nav{height:auto;min-height:72px;flex-wrap:wrap;gap:12px;padding-top:14px;padding-bottom:12px}
+ .landing-page .public-nav .links{display:flex;flex:1 1 460px;min-width:0;margin:0;flex-wrap:wrap;justify-content:flex-end;gap:6px 20px}
+ .landing-page .public-nav .actions{margin-left:auto}
+ .landing-page .hero h1{font-size:clamp(38px,5vw,54px)}
+}
+@media(max-width:1100px){
+ .landing-page .hero{grid-template-columns:1fr;gap:0}
+ .landing-page .hero-art{display:none}
+}
 @media(max-width:720px){
- .public-page:has(>.hero){background:linear-gradient(180deg,#06162d,#0a2242)}
- .public-page:has(>.hero)>.public-content{background:var(--bg)}
- .public-page:has(>.hero)>.public-nav{height:auto;min-height:72px;flex-wrap:wrap;gap:12px;padding:14px 18px}
- .public-page:has(>.hero)>.public-nav .brand-lockup{width:100%;flex:none}
- .public-page:has(>.hero)>.public-nav .actions{margin:0;width:100%}
- .public-page:has(>.hero)>.public-nav .actions .btn{flex:1;white-space:nowrap}
+ .landing-page .public-nav{padding:14px 18px;gap:9px}
+ .landing-page .public-nav .brand-lockup{width:100%;flex:none}
+ .landing-page .public-nav .actions{margin:0;width:100%}
+ .landing-page .public-nav .actions .btn{flex:1;min-width:0;white-space:normal}
+ .landing-page .public-nav .links{flex:1 1 100%;gap:0 16px;justify-content:flex-start;border-top:1px solid rgba(255,255,255,.14)}
+ .landing-page .public-nav .links a{font-size:12px}
+ .landing-page .hero{padding-top:26px}
+}
+@media(max-width:560px){
+ .landing-page .hero-badges{gap:10px 16px}
+ .landing-page .public-card .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .landing-page .public-card .grid-3 .card{padding:10px;font-size:12px}
+ .landing-page .public-card .grid-3 .card:last-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+ html:has(.landing-page){scroll-behavior:auto}
+ .landing-page .btn{transition:none}
 }
